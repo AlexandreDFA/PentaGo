@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+spec:
+  template:
+    spec:
+      containers:
+        - name: mysql
+          args:
+            - --innodb-buffer-pool-size=4G
+            - --innodb-redo-log-capacity=1073741824
+            - --max-connections=80
+            - --local-infile=OFF
+            - --require-secure-transport=ON
+            - --ssl-ca=/tls/ca.crt
+            - --ssl-cert=/tls/tls.crt
+            - --ssl-key=/tls/tls.key
+            - --tls-version=TLSv1.2,TLSv1.3
+          resources:
+            requests:
+              memory: 4608Mi
+              cpu: "1"
+            limits:
+              memory: 6Gi
+              cpu: "3"
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: kafka
+spec:
+  template:
+    spec:
+      containers:
+        - name: kafka
+          env:
+            - name: KAFKA_HEAP_OPTS
+              value: -Xms256m -Xmx1024m
+          resources:
+            requests:
+              memory: 768Mi
+              cpu: 500m
+            limits:
+              memory: 2Gi
+              cpu: "2"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion
+spec:
+  template:
+    spec:
+      containers:
+        - name: ingestion
+          resources:
+            requests:
+              memory: 768Mi
+              cpu: 250m
+            limits:
+              memory: 1536Mi
+              cpu: "2"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mobility-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: mobility-api
+          env:
+            - name: PENTAGO_DB_POOL_SIZE
+              value: "6"
+            - name: JAVA_TOOL_OPTIONS
+              value: -Xms128m -Xmx640m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError
+          resources:
+            requests:
+              memory: 384Mi
+              cpu: 250m
+            limits:
+              memory: 1Gi
+              cpu: "2"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: account-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: account-api
+          resources:
+            limits:
+              memory: 768Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticketing-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: ticketing-api
+          resources:
+            limits:
+              memory: 768Mi

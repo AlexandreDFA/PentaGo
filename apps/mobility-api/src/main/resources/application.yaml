@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: mobility-api
+  datasource:
+    url: ${PENTAGO_DB_URL:jdbc:mysql://localhost:3306/pentago_mobility?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC}
+    username: ${PENTAGO_DB_USERNAME:mobility_reader}
+    password: ${PENTAGO_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${PENTAGO_DB_POOL_SIZE:3}
+      minimum-idle: 0
+      connection-timeout: 3000
+      validation-timeout: 1000
+      read-only: true
+server:
+  port: ${SERVER_PORT:8081}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+        liveness:
+          include: livenessState
+camel:
+  main:
+    name: mobility-api
+logging:
+  pattern:
+    level: "%5p [${spring.application.name}]"
+
+pentago:
+  integration:
+    kafka:
+      brokers: ${PENTAGO_KAFKA_BROKERS:localhost:9092}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: modules
+pentago:
+  modules:
+    enabled: true

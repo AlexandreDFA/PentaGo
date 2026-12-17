@@ -1,0 +1,106 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "ingestion-workers"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "containers": [
+          {
+            "name": "ingestion",
+            "env": [
+              {
+                "name": "PENTAGO_TLS_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_TLS_CA",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "SERVER_SSL_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE",
+                "value": "file:/tls/server.p12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_TYPE",
+                "value": "PKCS12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-tls-ingestion",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SERVER_SSL_ENABLED_PROTOCOLS",
+                "value": "TLSv1.3,TLSv1.2"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SECURITY_PROTOCOL",
+                "value": "SSL"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_LOCATION",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_ENDPOINT_ALGORITHM",
+                "value": "https"
+              },
+              {
+                "name": "PENTAGO_ACCOUNT_URL",
+                "value": "https://account-api:8080"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "scheme": "HTTPS"
+              }
+            },
+            "startupProbe": {
+              "httpGet": {
+                "scheme": "HTTPS"
+              }
+            },
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "pentago-scope"
+                }
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-ingestion",
+              "defaultMode": 288
+            }
+          }
+        ]
+      }
+    }
+  }
+}

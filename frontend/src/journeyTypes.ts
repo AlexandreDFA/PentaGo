@@ -1,0 +1,52 @@
+export type Place = {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  type?: string;
+  city?: string;
+  locality?: string;
+  municipality?: string;
+  street?: string;
+  zip?: string;
+  areas?: unknown;
+};
+export type Stop = { name?: string; stopId?: string; lat: number; lon: number };
+export type Stage = {
+  seq: number;
+  id_viagem?: string;
+  modo: string;
+  linha?: string;
+  id_linha?: string;
+  fonte?: string;
+  cor_linha?: string;
+  nome_operador?: string;
+  website_operador?: string | null;
+  paragem_partida: Stop;
+  paragem_chegada: Stop;
+  partida: string;
+  chegada: string;
+  tipo_horario: string;
+  distancia_m?: number;
+  geometria?: { points: string; precision: number };
+};
+export type Journey = {
+  id_percurso: string;
+  id_itinerario: string;
+  versao_dados: string;
+  etapas: Stage[];
+  hora_partida: string;
+  hora_chegada: string;
+  duracao_segundos: number;
+  numero_transbordos: number;
+  distancia_pe: number | null;
+  tarifas: { estado: string; mensagem: string; transferencias: unknown[] };
+};
+export type SearchResult = {
+  id_pesquisa: string;
+  resultado: string;
+  mensagem: string;
+  versao_dados: string;
+  publicacao: number;
+  percursos: Journey[];
+};

@@ -1,0 +1,2083 @@
+{
+  "apiVersion": "v1",
+  "kind": "Namespace",
+  "metadata": {
+    "name": "pentago"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "ServiceAccount",
+  "metadata": {
+    "name": "ingestion-worker"
+  }
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "Role",
+  "metadata": {
+    "name": "routing-worker"
+  },
+  "rules": [
+    {
+      "apiGroups": [
+        "batch"
+      ],
+      "resources": [
+        "jobs"
+      ],
+      "verbs": [
+        "get",
+        "create"
+      ]
+    },
+    {
+      "apiGroups": [
+        "apps"
+      ],
+      "resources": [
+        "deployments"
+      ],
+      "verbs": [
+        "get",
+        "create",
+        "delete"
+      ]
+    },
+    {
+      "apiGroups": [
+        ""
+      ],
+      "resources": [
+        "services"
+      ],
+      "verbs": [
+        "get",
+        "create",
+        "delete"
+      ]
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "routing-worker"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "ingestion-worker",
+      "namespace": "pentago"
+    }
+  ],
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "routing-worker"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "mysql-data"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "4Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "kafka-data"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "4Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "artifacts"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "8Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "mysql"
+  },
+  "spec": {
+    "selector": {
+      "app": "mysql"
+    },
+    "ports": [
+      {
+        "port": 3306,
+        "targetPort": 3306
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "kafka"
+  },
+  "spec": {
+    "selector": {
+      "app": "kafka"
+    },
+    "ports": [
+      {
+        "name": "broker",
+        "port": 19092,
+        "targetPort": 19092
+      },
+      {
+        "name": "controller",
+        "port": 9093,
+        "targetPort": 9093
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "StatefulSet",
+  "metadata": {
+    "name": "mysql"
+  },
+  "spec": {
+    "serviceName": "mysql",
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "mysql"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "mysql"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "mysql",
+            "image": "mysql:8.4.13.1@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378",
+            "args": [
+              "--innodb-buffer-pool-size=512M",
+              "--innodb-redo-log-capacity=1073741824",
+              "--max-connections=60",
+              "--local-infile=OFF",
+              "--require-secure-transport=ON",
+              "--ssl-ca=/tls/ca.crt",
+              "--ssl-cert=/tls/tls.crt",
+              "--ssl-key=/tls/tls.key",
+              "--tls-version=TLSv1.2,TLSv1.3"
+            ],
+            "env": [
+              {
+                "name": "MYSQL_ROOT_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "MYSQL_ROOT_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "INGESTION_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "INGESTION_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "MOBILITY_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "MOBILITY_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "ACCOUNT_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "ACCOUNT_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "TICKETING_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "TICKETING_DB_PASSWORD"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 3306
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "200m"
+              },
+              "limits": {
+                "memory": "2Gi",
+                "cpu": "2"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/var/lib/mysql"
+              },
+              {
+                "name": "bootstrap",
+                "mountPath": "/docker-entrypoint-initdb.d",
+                "readOnly": true
+              },
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ],
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 3306
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 3
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "mysql-data"
+            }
+          },
+          {
+            "name": "bootstrap",
+            "configMap": {
+              "name": "mysql-bootstrap",
+              "defaultMode": 493
+            }
+          },
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-mysql",
+              "defaultMode": 288
+            }
+          }
+        ],
+        "securityContext": {
+          "fsGroup": 999
+        }
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "StatefulSet",
+  "metadata": {
+    "name": "kafka"
+  },
+  "spec": {
+    "serviceName": "kafka",
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "kafka"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "kafka"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "fsGroup": 1000
+        },
+        "containers": [
+          {
+            "name": "kafka",
+            "image": "apache/kafka:4.3.2@sha256:852a0d49fc4e656b022e7f23785411802c9a088c78a7c5e39f33969de9c227a7",
+            "env": [
+              {
+                "name": "CLUSTER_ID",
+                "value": "MkU3OEVBNTcwNTJENDM2Qk"
+              },
+              {
+                "name": "KAFKA_NODE_ID",
+                "value": "1"
+              },
+              {
+                "name": "KAFKA_PROCESS_ROLES",
+                "value": "broker,controller"
+              },
+              {
+                "name": "KAFKA_LISTENERS",
+                "value": "INTERNAL://:19092,CONTROLLER://:9093"
+              },
+              {
+                "name": "KAFKA_ADVERTISED_LISTENERS",
+                "value": "INTERNAL://kafka:19092"
+              },
+              {
+                "name": "KAFKA_LISTENER_SECURITY_PROTOCOL_MAP",
+                "value": "INTERNAL:SSL,CONTROLLER:SSL"
+              },
+              {
+                "name": "KAFKA_INTER_BROKER_LISTENER_NAME",
+                "value": "INTERNAL"
+              },
+              {
+                "name": "KAFKA_CONTROLLER_LISTENER_NAMES",
+                "value": "CONTROLLER"
+              },
+              {
+                "name": "KAFKA_CONTROLLER_QUORUM_VOTERS",
+                "value": "1@localhost:9093"
+              },
+              {
+                "name": "KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR",
+                "value": "1"
+              },
+              {
+                "name": "KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR",
+                "value": "1"
+              },
+              {
+                "name": "KAFKA_TRANSACTION_STATE_LOG_MIN_ISR",
+                "value": "1"
+              },
+              {
+                "name": "KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS",
+                "value": "0"
+              },
+              {
+                "name": "KAFKA_AUTO_CREATE_TOPICS_ENABLE",
+                "value": "false"
+              },
+              {
+                "name": "KAFKA_LOG_DIRS",
+                "value": "/var/lib/kafka/data"
+              },
+              {
+                "name": "KAFKA_HEAP_OPTS",
+                "value": "-Xms256m -Xmx768m"
+              },
+              {
+                "name": "KAFKA_NUM_PARTITIONS",
+                "value": "1"
+              },
+              {
+                "name": "KAFKA_LOG_RETENTION_HOURS",
+                "value": "24"
+              },
+              {
+                "name": "KAFKA_LOG_RETENTION_BYTES",
+                "value": "3221225472"
+              },
+              {
+                "name": "KAFKA_SSL_KEYSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "KAFKA_SSL_KEYSTORE_LOCATION",
+                "value": "/tls/server.pem"
+              },
+              {
+                "name": "KAFKA_SSL_TRUSTSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "KAFKA_SSL_TRUSTSTORE_LOCATION",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "KAFKA_SSL_ENDPOINT_IDENTIFICATION_ALGORITHM",
+                "value": "https"
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 19092
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "200m"
+              },
+              "limits": {
+                "memory": "1536Mi",
+                "cpu": "2"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/var/lib/kafka/data"
+              },
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ],
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 19092
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 3
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "kafka-data"
+            }
+          },
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-kafka",
+              "defaultMode": 288
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "ingestion",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/service.serversscheme": "https",
+      "traefik.ingress.kubernetes.io/service.serverstransport": "pentago-ingestion-tls@kubernetescrd"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app": "ingestion"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "ingestion"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "ingestion"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "ingestion"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "ingestion-worker",
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001
+        },
+        "containers": [
+          {
+            "name": "ingestion",
+            "image": "pentago/ingestion:build-required",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "SPRING_PROFILES_ACTIVE",
+                "value": "modules"
+              },
+              {
+                "name": "PENTAGO_DB_URL",
+                "value": "jdbc:mysql://mysql:3306/pentago_mobility?sslMode=VERIFY_IDENTITY&connectionTimeZone=UTC&useCursorFetch=true&rewriteBatchedStatements=true"
+              },
+              {
+                "name": "PENTAGO_DB_USERNAME",
+                "value": "ingestion_owner"
+              },
+              {
+                "name": "PENTAGO_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "INGESTION_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_KAFKA_BROKERS",
+                "value": "kafka:19092"
+              },
+              {
+                "name": "PENTAGO_SESSION_SECURE",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_VALIDATION_EXECUTOR",
+                "value": "kubernetes"
+              },
+              {
+                "name": "PENTAGO_VALIDATION_IMAGE",
+                "value": "pentago/ingestion:build-required"
+              },
+              {
+                "name": "PENTAGO_VALIDATION_MAX_CONCURRENT",
+                "value": "1"
+              },
+              {
+                "name": "PENTAGO_VALIDATION_TIMEOUT_SECONDS",
+                "value": "900"
+              },
+              {
+                "name": "PENTAGO_OSM_EXTRACT_MEMORY",
+                "value": "2Gi"
+              },
+              {
+                "name": "PENTAGO_OSM_EXTRACT_CPU",
+                "value": "2"
+              },
+              {
+                "name": "PENTAGO_OSM_EXTRACT_REQUEST_MEMORY",
+                "value": "256Mi"
+              },
+              {
+                "name": "JAVA_TOOL_OPTIONS",
+                "value": "-Xms128m -Xmx1024m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError"
+              },
+              {
+                "name": "PENTAGO_TLS_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_TLS_CA",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "SERVER_SSL_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE",
+                "value": "file:/tls/server.p12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_TYPE",
+                "value": "PKCS12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-tls-ingestion",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SERVER_SSL_ENABLED_PROTOCOLS",
+                "value": "TLSv1.3,TLSv1.2"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SECURITY_PROTOCOL",
+                "value": "SSL"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_LOCATION",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_ENDPOINT_ALGORITHM",
+                "value": "https"
+              },
+              {
+                "name": "PENTAGO_ACCOUNT_URL",
+                "value": "https://account-api:8080"
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "200m"
+              },
+              "limits": {
+                "memory": "1536Mi",
+                "cpu": "2"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/actuator/health/readiness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 3
+            },
+            "startupProbe": {
+              "httpGet": {
+                "path": "/actuator/health/liveness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 60
+            },
+            "volumeMounts": [
+              {
+                "name": "artifacts",
+                "mountPath": "/artifacts"
+              },
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "pentago-scope"
+                }
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "artifacts",
+            "persistentVolumeClaim": {
+              "claimName": "artifacts"
+            }
+          },
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-ingestion",
+              "defaultMode": 288
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "account-api",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/service.serversscheme": "https",
+      "traefik.ingress.kubernetes.io/service.serverstransport": "pentago-account-api-tls@kubernetescrd"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app": "account-api"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "account-api"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "account-api"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "account-api"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001
+        },
+        "containers": [
+          {
+            "name": "account-api",
+            "image": "pentago/account-api:build-required",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "SPRING_PROFILES_ACTIVE",
+                "value": "modules"
+              },
+              {
+                "name": "PENTAGO_DB_URL",
+                "value": "jdbc:mysql://mysql:3306/pentago_personal?sslMode=VERIFY_IDENTITY&connectionTimeZone=UTC&useCursorFetch=true&rewriteBatchedStatements=true"
+              },
+              {
+                "name": "PENTAGO_DB_USERNAME",
+                "value": "account_owner"
+              },
+              {
+                "name": "PENTAGO_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "ACCOUNT_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_KAFKA_BROKERS",
+                "value": "kafka:19092"
+              },
+              {
+                "name": "PENTAGO_SESSION_SECURE",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_SERVICE_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_SERVICE_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_ADMIN_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_ADMIN_USERNAME"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_ADMIN_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_ADMIN_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_TLS_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_TLS_CA",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "SERVER_SSL_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE",
+                "value": "file:/tls/server.p12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_TYPE",
+                "value": "PKCS12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-tls-account-api",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SERVER_SSL_ENABLED_PROTOCOLS",
+                "value": "TLSv1.3,TLSv1.2"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SECURITY_PROTOCOL",
+                "value": "SSL"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_LOCATION",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_ENDPOINT_ALGORITHM",
+                "value": "https"
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "256Mi",
+                "cpu": "100m"
+              },
+              "limits": {
+                "memory": "650Mi",
+                "cpu": "2"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/actuator/health/readiness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 3
+            },
+            "startupProbe": {
+              "httpGet": {
+                "path": "/actuator/health/liveness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 3,
+              "failureThreshold": 60
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-account-api",
+              "defaultMode": 288
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "mobility-api",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/service.serversscheme": "https",
+      "traefik.ingress.kubernetes.io/service.serverstransport": "pentago-mobility-api-tls@kubernetescrd"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app": "mobility-api"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "mobility-api"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "mobility-api"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "mobility-api"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001
+        },
+        "containers": [
+          {
+            "name": "mobility-api",
+            "image": "pentago/mobility-api:build-required",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "SPRING_PROFILES_ACTIVE",
+                "value": "modules"
+              },
+              {
+                "name": "PENTAGO_DB_URL",
+                "value": "jdbc:mysql://mysql:3306/pentago_mobility?sslMode=VERIFY_IDENTITY&connectionTimeZone=UTC&useCursorFetch=true&rewriteBatchedStatements=true"
+              },
+              {
+                "name": "PENTAGO_DB_USERNAME",
+                "value": "mobility_reader"
+              },
+              {
+                "name": "PENTAGO_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "MOBILITY_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_KAFKA_BROKERS",
+                "value": "kafka:19092"
+              },
+              {
+                "name": "PENTAGO_SESSION_SECURE",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_PLANNING_SERVICE_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_PLANNING_SERVICE_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_TLS_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_TLS_CA",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "SERVER_SSL_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE",
+                "value": "file:/tls/server.p12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_TYPE",
+                "value": "PKCS12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-tls-mobility-api",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SERVER_SSL_ENABLED_PROTOCOLS",
+                "value": "TLSv1.3,TLSv1.2"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SECURITY_PROTOCOL",
+                "value": "SSL"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_LOCATION",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_ENDPOINT_ALGORITHM",
+                "value": "https"
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "256Mi",
+                "cpu": "100m"
+              },
+              "limits": {
+                "memory": "650Mi",
+                "cpu": "2"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/actuator/health/readiness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 3
+            },
+            "startupProbe": {
+              "httpGet": {
+                "path": "/actuator/health/liveness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 3,
+              "failureThreshold": 60
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "pentago-scope"
+                }
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-mobility-api",
+              "defaultMode": 288
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "frontend",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/service.serversscheme": "https",
+      "traefik.ingress.kubernetes.io/service.serverstransport": "pentago-frontend-tls@kubernetescrd"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app": "frontend"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "frontend"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "frontend"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "frontend"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "frontend",
+            "image": "pentago/frontend:build-required",
+            "imagePullPolicy": "IfNotPresent",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "16Mi",
+                "cpu": "10m"
+              },
+              "limits": {
+                "memory": "64Mi",
+                "cpu": "500m"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/",
+                "port": 8080,
+                "scheme": "HTTPS"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              },
+              {
+                "name": "tls-settings",
+                "mountPath": "/etc/nginx/pentago-tls",
+                "readOnly": true
+              }
+            ],
+            "env": [
+              {
+                "name": "PENTAGO_NGINX_LISTEN",
+                "value": "8080 ssl"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-frontend",
+              "defaultMode": 288
+            }
+          },
+          {
+            "name": "tls-settings",
+            "configMap": {
+              "name": "pentago-nginx-tls"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "ticketing-api",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/service.serversscheme": "https",
+      "traefik.ingress.kubernetes.io/service.serverstransport": "pentago-ticketing-api-tls@kubernetescrd"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app": "ticketing-api"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "ticketing-api"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "ticketing-api"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "ticketing-api"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001
+        },
+        "containers": [
+          {
+            "name": "ticketing-api",
+            "image": "pentago/ticketing-api:build-required",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "SPRING_PROFILES_ACTIVE",
+                "value": "modules"
+              },
+              {
+                "name": "PENTAGO_DB_URL",
+                "value": "jdbc:mysql://mysql:3306/pentago_personal?sslMode=VERIFY_IDENTITY&connectionTimeZone=UTC"
+              },
+              {
+                "name": "PENTAGO_DB_USERNAME",
+                "value": "ticketing_owner"
+              },
+              {
+                "name": "PENTAGO_DB_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "TICKETING_DB_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_KAFKA_BROKERS",
+                "value": "kafka:19092"
+              },
+              {
+                "name": "PENTAGO_ACCOUNT_BASE_URL",
+                "value": "https://account-api:8080"
+              },
+              {
+                "name": "PENTAGO_SERVICE_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_SERVICE_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_TICKETING_CSRF_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_SERVICE_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_MAIL_HOST",
+                "value": "mailpit"
+              },
+              {
+                "name": "PENTAGO_MAIL_PORT",
+                "value": "1025"
+              },
+              {
+                "name": "PENTAGO_MAIL_FROM",
+                "value": "bilhetes@pentago.local"
+              },
+              {
+                "name": "JAVA_TOOL_OPTIONS",
+                "value": "-Xms128m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
+              },
+              {
+                "name": "PENTAGO_PLANNING_SERVICE_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-local",
+                    "key": "PENTAGO_PLANNING_SERVICE_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "PENTAGO_PLANNING_BASE_URL",
+                "value": "https://mobility-api:8080"
+              },
+              {
+                "name": "PENTAGO_TLS_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "PENTAGO_TLS_CA",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "SERVER_SSL_ENABLED",
+                "value": "true"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE",
+                "value": "file:/tls/server.p12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_TYPE",
+                "value": "PKCS12"
+              },
+              {
+                "name": "SERVER_SSL_KEY_STORE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "pentago-tls-ticketing-api",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SERVER_SSL_ENABLED_PROTOCOLS",
+                "value": "TLSv1.3,TLSv1.2"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SECURITY_PROTOCOL",
+                "value": "SSL"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_LOCATION",
+                "value": "/tls/ca.crt"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_TRUSTSTORE_TYPE",
+                "value": "PEM"
+              },
+              {
+                "name": "CAMEL_COMPONENT_KAFKA_SSL_ENDPOINT_ALGORITHM",
+                "value": "https"
+              },
+              {
+                "name": "PENTAGO_MAIL_STARTTLS",
+                "value": "true"
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "256Mi",
+                "cpu": "100m"
+              },
+              "limits": {
+                "memory": "650Mi",
+                "cpu": "2"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/actuator/health/readiness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 3
+            },
+            "startupProbe": {
+              "httpGet": {
+                "path": "/actuator/health/liveness",
+                "port": 8080,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 3,
+              "failureThreshold": 60
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-ticketing-api",
+              "defaultMode": 288
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "mailpit"
+  },
+  "spec": {
+    "selector": {
+      "app": "mailpit"
+    },
+    "ports": [
+      {
+        "name": "smtp",
+        "port": 1025,
+        "targetPort": 1025
+      },
+      {
+        "name": "http",
+        "port": 8025,
+        "targetPort": 8025
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "mailpit"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "mailpit"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "mailpit"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001
+        },
+        "containers": [
+          {
+            "name": "mailpit",
+            "image": "axllent/mailpit@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "MP_MAX_MESSAGES",
+                "value": "500"
+              },
+              {
+                "name": "MP_DATABASE",
+                "value": "/mail/mailpit.db"
+              },
+              {
+                "name": "MP_SMTP_TLS_CERT",
+                "value": "/tls/tls.crt"
+              },
+              {
+                "name": "MP_UI_TLS_CERT",
+                "value": "/tls/tls.crt"
+              },
+              {
+                "name": "MP_SMTP_TLS_KEY",
+                "value": "/tls/tls.key"
+              },
+              {
+                "name": "MP_UI_TLS_KEY",
+                "value": "/tls/tls.key"
+              },
+              {
+                "name": "MP_SMTP_REQUIRE_STARTTLS",
+                "value": "true"
+              }
+            ],
+            "ports": [
+              {
+                "containerPort": 1025
+              },
+              {
+                "containerPort": 8025
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "32Mi",
+                "cpu": "20m"
+              },
+              "limits": {
+                "memory": "128Mi",
+                "cpu": "500m"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/livez",
+                "port": 8025,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 10
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/tls",
+                "readOnly": true
+              },
+              {
+                "name": "mail-data",
+                "mountPath": "/mail"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "pentago-tls-mailpit",
+              "defaultMode": 288
+            }
+          },
+          {
+            "name": "mail-data",
+            "persistentVolumeClaim": {
+              "claimName": "mailpit-data"
+            }
+          },
+          {
+            "name": "artifacts",
+            "persistentVolumeClaim": {
+              "claimName": "artifacts"
+            }
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "restore-mail",
+            "image": "axllent/mailpit@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d",
+            "command": [
+              "/bin/sh",
+              "-ec",
+              "if [ -d /artifacts/mailpit-upgrade ] && [ ! -e /mail/.imported ]; then\n /mailpit --database /mail/mailpit.db --listen 127.0.0.1:18025 --smtp 127.0.0.1:11025 --ignore-duplicate-ids --use-message-dates --disable-version-check --quiet &\n pid=$!; trap 'kill \"$pid\" 2>/dev/null || true' EXIT\n /mailpit readyz --listen 127.0.0.1:18025 --wait --timeout 30s\n /mailpit ingest --smtp-addr 127.0.0.1:11025 /artifacts/mailpit-upgrade\n kill \"$pid\"; wait \"$pid\"; trap - EXIT\n touch /mail/.imported\nfi"
+            ],
+            "volumeMounts": [
+              {
+                "name": "mail-data",
+                "mountPath": "/mail"
+              },
+              {
+                "name": "artifacts",
+                "mountPath": "/artifacts",
+                "readOnly": true
+              }
+            ],
+            "resources": {
+              "requests": {
+                "memory": "32Mi",
+                "cpu": "10m"
+              },
+              "limits": {
+                "memory": "128Mi",
+                "cpu": "500m"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "networking.k8s.io/v1",
+  "kind": "Ingress",
+  "metadata": {
+    "name": "pentago",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/router.entrypoints": "web",
+      "traefik.ingress.kubernetes.io/router.tls": "true"
+    }
+  },
+  "spec": {
+    "ingressClassName": "traefik",
+    "rules": [
+      {
+        "http": {
+          "paths": [
+            {
+              "path": "/api/p6",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "account-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/api/p4",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "account-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/p6/csrf",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "account-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/p6/login",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "account-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/p6/logout",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "account-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/api/admin",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "ingestion",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/api/p1",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "mobility-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/api/p3",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "mobility-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/api/p2",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "mobility-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/api/p5",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "mobility-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/bilhetes",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "ticketing-api",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            },
+            {
+              "path": "/",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "frontend",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "tls": [
+      {
+        "secretName": "pentago-tls-frontend"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "ServersTransport",
+  "metadata": {
+    "name": "ingestion-tls"
+  },
+  "spec": {
+    "serverName": "ingestion",
+    "rootCAsSecrets": [
+      "pentago-tls-ca"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "ServersTransport",
+  "metadata": {
+    "name": "account-api-tls"
+  },
+  "spec": {
+    "serverName": "account-api",
+    "rootCAsSecrets": [
+      "pentago-tls-ca"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "ServersTransport",
+  "metadata": {
+    "name": "mobility-api-tls"
+  },
+  "spec": {
+    "serverName": "mobility-api",
+    "rootCAsSecrets": [
+      "pentago-tls-ca"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "ServersTransport",
+  "metadata": {
+    "name": "ticketing-api-tls"
+  },
+  "spec": {
+    "serverName": "ticketing-api",
+    "rootCAsSecrets": [
+      "pentago-tls-ca"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "ServersTransport",
+  "metadata": {
+    "name": "frontend-tls"
+  },
+  "spec": {
+    "serverName": "frontend",
+    "rootCAsSecrets": [
+      "pentago-tls-ca"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "pentago-nginx-tls"
+  },
+  "data": {
+    "transport.conf": "ssl_certificate /tls/tls.crt;\nssl_certificate_key /tls/tls.key;\nssl_protocols TLSv1.2 TLSv1.3;\n"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "pentago-motis-tls"
+  },
+  "data": {
+    "nginx.conf": "pid /tmp/nginx.pid;\nerror_log /dev/stderr warn;\nevents {worker_connections 256;}\nhttp {\n access_log off;\n client_body_temp_path /tmp/client;\n proxy_temp_path /tmp/proxy;\n fastcgi_temp_path /tmp/fastcgi;\n uwsgi_temp_path /tmp/uwsgi;\n scgi_temp_path /tmp/scgi;\n server {\n  listen 8443 ssl;\n  ssl_certificate /tls/tls.crt;\n  ssl_certificate_key /tls/tls.key;\n  ssl_protocols TLSv1.2 TLSv1.3;\n  location / {proxy_pass http://127.0.0.1:8080; proxy_read_timeout 10s;}\n }\n server {\n  listen 127.0.0.1:8081;\n  location /internal/gtfsrt/ {\n   proxy_pass https://ingestion:8080;\n   proxy_ssl_verify on;\n   proxy_ssl_trusted_certificate /tls/ca.crt;\n   proxy_ssl_server_name on;\n   proxy_ssl_name ingestion;\n   proxy_read_timeout 5s;\n  }\n  location / {return 404;}\n }\n}\n"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "mailpit-data"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "256Mi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "TLSStore",
+  "metadata": {
+    "name": "default"
+  },
+  "spec": {
+    "defaultCertificate": {
+      "secretName": "pentago-tls-frontend"
+    }
+  }
+}
+---
+{
+  "apiVersion": "traefik.io/v1alpha1",
+  "kind": "Middleware",
+  "metadata": {
+    "name": "pentago-https"
+  },
+  "spec": {
+    "redirectScheme": {
+      "scheme": "https",
+      "port": "18080",
+      "permanent": true
+    }
+  }
+}
+---
+{
+  "apiVersion": "networking.k8s.io/v1",
+  "kind": "Ingress",
+  "metadata": {
+    "name": "pentago-redirect",
+    "annotations": {
+      "traefik.ingress.kubernetes.io/router.entrypoints": "web",
+      "traefik.ingress.kubernetes.io/router.middlewares": "pentago-pentago-https@kubernetescrd"
+    }
+  },
+  "spec": {
+    "ingressClassName": "traefik",
+    "rules": [
+      {
+        "http": {
+          "paths": [
+            {
+              "path": "/",
+              "pathType": "Prefix",
+              "backend": {
+                "service": {
+                  "name": "frontend",
+                  "port": {
+                    "number": 8080
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: ingestion
+  datasource:
+    url: ${PENTAGO_DB_URL:jdbc:mysql://localhost:3306/pentago_mobility?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC}
+    username: ${PENTAGO_DB_USERNAME:ingestion_owner}
+    password: ${PENTAGO_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${PENTAGO_DB_POOL_SIZE:10}
+      minimum-idle: ${PENTAGO_DB_MIN_IDLE:2}
+      connection-timeout: 5000
+      validation-timeout: 1500
+      read-only: false
+  flyway:
+    locations: classpath:db/migration/mobility
+    table: flyway_mobility_history
+    clean-disabled: true
+    validate-migration-naming: true
+server:
+  port: ${SERVER_PORT:8083}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+        liveness:
+          include: livenessState
+camel:
+  main:
+    name: ingestion
+logging:
+  pattern:
+    level: "%5p [${spring.application.name}]"
+pentago:
+  ingestion:
+    role: ${PENTAGO_INGESTION_ROLE:combined}
+  realtime:
+    poll-seconds: ${PENTAGO_REALTIME_POLL_SECONDS:30}
+    trip-updates-poll-seconds: ${PENTAGO_REALTIME_TRIP_UPDATES_POLL_SECONDS:${PENTAGO_REALTIME_POLL_SECONDS:30}}
+    vehicle-positions-poll-seconds: ${PENTAGO_REALTIME_VEHICLE_POSITIONS_POLL_SECONDS:${PENTAGO_REALTIME_POLL_SECONDS:30}}
+  integration:
+    kafka:
+      brokers: ${PENTAGO_KAFKA_BROKERS:localhost:9092}
+  pipeline:
+    retry-delay-ms: ${PENTAGO_PIPELINE_RETRY_DELAY_MS:5000}
+    retry-max-delay-ms: ${PENTAGO_PIPELINE_RETRY_MAX_DELAY_MS:60000}
+    artifact-block-bytes: ${PENTAGO_PIPELINE_ARTIFACT_BLOCK_BYTES:131072}
+    outbox-period-ms: ${PENTAGO_PIPELINE_OUTBOX_PERIOD_MS:250}
+    schedule-period-ms: ${PENTAGO_PIPELINE_SCHEDULE_PERIOD_MS:60000}
+    max-poll-records: ${PENTAGO_PIPELINE_MAX_POLL_RECORDS:250}
+    poll-timeout-ms: ${PENTAGO_PIPELINE_POLL_TIMEOUT_MS:250}
+    max-poll-interval-ms: ${PENTAGO_PIPELINE_MAX_POLL_INTERVAL_MS:1800000}
+    # Heavy whole-feed work; raise only after measurements justify it.
+    background: ${PENTAGO_PIPELINE_BACKGROUND:1}
+    downloads: ${PENTAGO_PIPELINE_DOWNLOADS:2}
+    partitions: ${PENTAGO_PIPELINE_PARTITIONS:2}
+    consumers: ${PENTAGO_PIPELINE_CONSUMERS:2}
+    change-page-size: ${PENTAGO_CHANGE_PAGE_SIZE:20000}
+    outbox-batch-size: ${PENTAGO_OUTBOX_BATCH_SIZE:1000}
+    outbox-max-batches: ${PENTAGO_OUTBOX_MAX_BATCHES:20}
+    kafka-retention-seconds: ${PENTAGO_KAFKA_RETENTION_SECONDS:604800}
+    inbox-retention-seconds: ${PENTAGO_INBOX_RETENTION_SECONDS:777600}
+    abandoned-retention-seconds: ${PENTAGO_ABANDONED_RETENTION_SECONDS:86400}
+    outbox-retention-minutes: ${PENTAGO_OUTBOX_RETENTION_MINUTES:60}
+    max-active-feeds: ${PENTAGO_MAX_ACTIVE_FEEDS:2}
+  publication:
+    window-seconds: ${PENTAGO_PUBLICATION_WINDOW_SECONDS:60}
+    build-timeout-seconds: ${PENTAGO_PUBLICATION_BUILD_TIMEOUT_SECONDS:1200}
+    candidate-timeout-seconds: ${PENTAGO_PUBLICATION_CANDIDATE_TIMEOUT_SECONDS:180}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: modules
+pentago:
+  modules:
+    enabled: true

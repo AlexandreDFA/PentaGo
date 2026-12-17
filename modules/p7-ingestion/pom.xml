@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>pt.uminho.pentago</groupId><artifactId>pentago-parent</artifactId><version>0.1.0-SNAPSHOT</version><relativePath>../../pom.xml</relativePath></parent>
+  <artifactId>p7-ingestion</artifactId>
+  <dependencies>
+    <dependency><groupId>pt.uminho.pentago</groupId><artifactId>common-contracts</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>
+    <dependency><groupId>org.apache.camel.springboot</groupId><artifactId>camel-spring-boot-starter</artifactId></dependency>
+    <dependency><groupId>org.apache.camel.springboot</groupId><artifactId>camel-direct-starter</artifactId></dependency>
+    <dependency><groupId>org.apache.commons</groupId><artifactId>commons-csv</artifactId><version>1.14.1</version></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.mobilitydata.gtfs-validator</groupId><artifactId>gtfs-validator-main</artifactId><version>8.0.1</version></dependency>
+    <dependency><groupId>org.mobilitydata.gtfs-validator</groupId><artifactId>gtfs-validator-core</artifactId><version>8.0.1</version></dependency>
+    <dependency><groupId>org.locationtech.jts</groupId><artifactId>jts-core</artifactId><version>1.20.0</version></dependency>
+  <dependency><groupId>org.mobilitydata</groupId><artifactId>gtfs-realtime-bindings</artifactId><version>0.2.0</version></dependency><dependency><groupId>org.apache.camel</groupId><artifactId>camel-http</artifactId></dependency></dependencies>
+</project>

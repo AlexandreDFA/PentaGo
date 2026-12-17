@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: account-api
+  datasource:
+    url: ${PENTAGO_DB_URL:jdbc:mysql://localhost:3306/pentago_personal?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC}
+    username: ${PENTAGO_DB_USERNAME:account_owner}
+    password: ${PENTAGO_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${PENTAGO_DB_POOL_SIZE:3}
+      minimum-idle: 0
+      connection-timeout: 3000
+      validation-timeout: 1000
+      read-only: false
+  flyway:
+    locations: classpath:db/migration/account
+    table: flyway_account_history
+    clean-disabled: true
+    validate-migration-naming: true
+server:
+  port: ${SERVER_PORT:8082}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+        liveness:
+          include: livenessState
+camel:
+  main:
+    name: account-api
+logging:
+  pattern:
+    level: "%5p [${spring.application.name}]"
+
+pentago:
+  integration:
+    kafka:
+      brokers: ${PENTAGO_KAFKA_BROKERS:localhost:9092}
+  accounts:
+    kafka:
+      enabled: ${PENTAGO_ACCOUNTS_KAFKA_ENABLED:true}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: modules
+  session:
+    jdbc:
+      initialize-schema: never
+pentago:
+  modules:
+    enabled: true

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "RNF01",
+    "name": "Pesquisa textual",
+    "criterion": "Alternativas em ≤5 s p95 e ≤10 s p99, com locais identificados.",
+    "evidence": "PlanningServiceTest; testes HTTP e apresentação no browser."
+  },
+  {
+    "id": "RNF02",
+    "name": "Cálculo multimodal",
+    "criterion": "Cálculo em ≤3 s p95, excluindo serviços externos.",
+    "evidence": "Medição Server-Timing engine na pesquisa; amostra registada."
+  },
+  {
+    "id": "RNF03",
+    "name": "Consulta de informação",
+    "criterion": "Operadores, linhas, paragens e horários em ≤3 s p95.",
+    "evidence": "Consultas HTTP com verificação da estrutura e contexto dos resultados."
+  },
+  {
+    "id": "RNF04",
+    "name": "Visualização cartográfica",
+    "criterion": "Percurso representado em ≤3 s p95 com cartografia disponível.",
+    "evidence": "Cronometrar representação no browser; HTTP isolado não prova renderização."
+  },
+  {
+    "id": "RNF05",
+    "name": "Emissão de bilhetes",
+    "criterion": "Geração/envio em ≤15 s p95 após pagamento, excluindo serviços externos.",
+    "evidence": "TicketingFlowIT; medição específica de emissão necessária para o percentil."
+  },
+  {
+    "id": "RNF06",
+    "name": "Confirmação do pedido de bilhete",
+    "criterion": "Confirmação em ≤4 s após pagamento.",
+    "evidence": "TicketingFlowIT e medição da confirmação."
+  },
+  {
+    "id": "RNF07",
+    "name": "Atualização de referência",
+    "criterion": "Importação/validação do conjunto de referência em ≤30 min, preservando consultas.",
+    "evidence": "Histórico de operações e ensaio delimitado; sem novas importações automáticas neste script."
+  },
+  {
+    "id": "RNF08",
+    "name": "100 utilizadores",
+    "criterion": "100 utilizadores mantendo RNF01–03.",
+    "evidence": "Ensaio --load-100 com pausas, limites e verificações de negócio; não equivale a 100 browsers."
+  },
+  {
+    "id": "RNF09",
+    "name": "Escalabilidade de carga",
+    "criterion": "3× a carga média definida sem exceder RNF01.",
+    "evidence": "É necessário fornecer uma carga média e uma mistura de operações de referência."
+  },
+  {
+    "id": "RNF10",
+    "name": "Sobrecarga controlada",
+    "criterion": "Resposta de sobrecarga em ≤1 s e integridade preservada.",
+    "evidence": "MobilityAdmissionTest; teste isolado de recusa antes do processamento."
+  },
+  {
+    "id": "RNF11",
+    "name": "Disponibilidade mensal",
+    "criterion": "≥99% das funcionalidades essenciais no mês.",
+    "evidence": "Série temporal com cobertura mensal; uma execução não demonstra um mês."
+  },
+  {
+    "id": "RNF12",
+    "name": "Isolamento de falhas externas",
+    "criterion": "Operações independentes mantêm-se disponíveis e percursos têm alternativa textual.",
+    "evidence": "SupplierFailureIT, JourneyConfirmationTest, TicketingFlowIT; avaliação temporal por cenário."
+  },
+  {
+    "id": "RNF13",
+    "name": "Recuperação transitória",
+    "criterion": "Timeouts/esperas configuráveis e até três novas tentativas por aquisição.",
+    "evidence": "ProgrammedRoutesTest, SupplierFailureIT; RT periódico com backoff é uma política distinta."
+  },
+  {
+    "id": "RNF14",
+    "name": "Recuperação do serviço",
+    "criterion": "Restabelecimento em ≤60 min após falhas recuperáveis da aplicação.",
+    "evidence": "Exercício de recuperação cronometrado, sem destruir a instalação principal."
+  },
+  {
+    "id": "RNF15",
+    "name": "Integridade das atualizações",
+    "criterion": "Última publicação válida preservada em falha de aquisição/publicação.",
+    "evidence": "SupplierFailureIT e comparação da publicação antes/depois das consultas."
+  },
+  {
+    "id": "RNF16",
+    "name": "Integridade da bilhética",
+    "criterion": "Pagamento/emissão consistentes, sem duplicação, e três reenvios em 15 min.",
+    "evidence": "TicketingFlowIT, PendingPaymentIT, TicketDeliveryTest e contagens de integridade."
+  },
+  {
+    "id": "RNF17",
+    "name": "Backups recuperáveis",
+    "criterion": "Dados e configuração com cópia recuperável, fora da VM.",
+    "evidence": "backup.sh + verify-backup.sh + backup-export.sh, com checksums remotos."
+  },
+  {
+    "id": "RNF18",
+    "name": "Atualidade dos dados programados",
+    "criterion": "Processamento autorizado concluído em ≤24 h após pedido de publicação do Gestor.",
+    "evidence": "Decisão de âmbito de 17/12: espera por aprovação/pedido humano separada. Original M2 conta desde disponibilização na fonte."
+  },
+  {
+    "id": "RNF19",
+    "name": "Atualidade dos avisos disponíveis",
+    "criterion": "Avisos das fontes configuradas (TUB atualmente), com origem, instante e validade.",
+    "evidence": "Âmbito aprovado em 17/12: usa GTFS-RT TUB; não afirma consulta de um canal MAP de avisos inexistente no projeto."
+  },
+  {
+    "id": "RNF20",
+    "name": "Transparência dos dados",
+    "criterion": "Programado, real, estimado e desconhecido identificados, com origem.",
+    "evidence": "ServiceInformationTest, StopPredictionsTest e respostas RT."
+  },
+  {
+    "id": "RNF21",
+    "name": "Integração de operadores",
+    "criterion": "Identificadores sem colisões e proveniência preservada.",
+    "evidence": "NetworkQueriesIT, MotisTripIdTest e dataset publicado."
+  },
+  {
+    "id": "RNF22",
+    "name": "Comunicações cifradas",
+    "criterion": "HTTPS/TLS verificado nos saltos de rede com dados sensíveis.",
+    "evidence": "EncryptedTransportIT + handshakes reais da VM + HTTPS público. HTTP só em loopback de terminação/relay local."
+  },
+  {
+    "id": "RNF23",
+    "name": "Proteção de dados pessoais",
+    "criterion": "Consentimento registado e eliminação/anonimização coordenada.",
+    "evidence": "AccountsFavoritesIT, AccountErasureTest, TicketingFlowIT; não é certificação jurídica."
+  },
+  {
+    "id": "RNF24",
+    "name": "Novas fontes e municípios",
+    "criterion": "Configuração de novas fontes GTFS compatíveis e âmbito municipal sem editar componentes.",
+    "evidence": "ConfigurableScopeTest e /api/p2/municipios. Formatos não suportados continuam a exigir adaptador."
+  },
+  {
+    "id": "RNF25",
+    "name": "Atualização contínua dos dados",
+    "criterion": "Publicar candidatos sem retirar antecipadamente a última versão válida.",
+    "evidence": "PublicationBatchesIT e integridade da publicação; migração técnica de TLS é manutenção, não atualização GTFS."
+  },
+  {
+    "id": "RNF26",
+    "name": "Testabilidade",
+    "criterion": "Falhas de rede/fornecedor simuláveis sem afetar operadores reais.",
+    "evidence": "SupplierFailureIT e demonstração administrativa explícita."
+  },
+  {
+    "id": "RNF27",
+    "name": "Aprendizagem",
+    "criterion": "Novo passageiro planeia à primeira tentativa, sem ajuda.",
+    "evidence": "Ensaio observado com utilizadores novos. Não inferir a partir de um teste de API."
+  },
+  {
+    "id": "RNF28",
+    "name": "Clareza",
+    "criterion": "Mensagens simples e erros técnicos não atribuídos a dados do passageiro.",
+    "evidence": "ConnectionsErrorsTest e verificação humana dos ecrãs/estados de falha."
+  },
+  {
+    "id": "RNF29",
+    "name": "Eficiência de utilização",
+    "criterion": "Acesso rápido aos objetivos, incluindo favoritos.",
+    "evidence": "AccountsFavoritesIT e avaliação das tarefas da interface."
+  },
+  {
+    "id": "RNF30",
+    "name": "Prevenção de erros",
+    "criterion": "Recusar datas passadas/locais inválidos e orientar a correção.",
+    "evidence": "PlanningServiceTest e testes frontend usageFixes/timeFormat."
+  },
+  {
+    "id": "RNF31",
+    "name": "Legibilidade contextual",
+    "criterion": "Contraste e leitura adequados a utilização móvel/exterior.",
+    "evidence": "Medições de contraste e avaliação visual em iluminação real."
+  },
+  {
+    "id": "RNF32",
+    "name": "Coerência da informação",
+    "criterion": "Calendários, viagens, horários e ligações coerentes com a mesma publicação.",
+    "evidence": "NetworkQueriesIT, StopPredictionsTest e consultas com correspondência linha/variante/paragem."
+  },
+  {
+    "id": "RNF33",
+    "name": "Previsibilidade",
+    "criterion": "Mesmos parâmetros e versão produzem resultados consistentes, exceto RT.",
+    "evidence": "Comparação semântica de pesquisas repetidas e dados dinâmicos identificados."
+  },
+  {
+    "id": "RNF34",
+    "name": "Manutenibilidade",
+    "criterion": "Módulos e aplicações separados, sem dependências circulares entre aplicações.",
+    "evidence": "ArchitectureTest e estrutura Maven."
+  },
+  {
+    "id": "RNF35",
+    "name": "Compatibilidade móvel",
+    "criterion": "Funcionamento em iOS/Android e variedade de dispositivos.",
+    "evidence": "Testes de emulação mais dispositivos físicos identificados; emulação não prova todos os equipamentos."
+  }
+]

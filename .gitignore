@@ -1,0 +1,71 @@
+# Java / Maven
+target/
+*.class
+*.jar
+!/.mvn/wrapper/maven-wrapper.jar
+.mvn-cache/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Dados originais e artefactos gerados
+data/gtfs/
+data/osm/
+data/maps/
+data/graphs/
+data/staging/
+data/generated/
+data/runtime/
+*.osm.pbf
+*.pmtiles
+graph.obj
+streetGraph.obj
+
+# Documentos privados até autorização de partilha
+docs/academic/
+docs/packages/
+docs/lectures/
+
+# Runtime
+volumes/
+backups/
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python helper caches
+__pycache__/
+*.pyc
+
+# Ferramentas locais e estado Kubernetes (nunca versionar credenciais)
+.tools/
+.local/
+
+# Evidências locais do navegador (podem conter dados de contas de teste)
+.playwright-cli/
+output/playwright/
+
+# Credenciais e sessões exportadas manualmente
+*.kubeconfig
+cookies.txt
+storage-state*.json
+playwright-state*.json

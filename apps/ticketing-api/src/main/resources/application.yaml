@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: ticketing-api
+  datasource:
+    url: ${PENTAGO_DB_URL:jdbc:mysql://localhost:3306/pentago_personal?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC}
+    username: ${PENTAGO_DB_USERNAME:ticketing_owner}
+    password: ${PENTAGO_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${PENTAGO_DB_POOL_SIZE:3}
+      minimum-idle: 0
+      connection-timeout: 3000
+      validation-timeout: 1000
+      read-only: false
+  flyway:
+    locations: classpath:db/migration/ticketing
+    table: flyway_ticketing_history
+    baseline-on-migrate: true
+    baseline-version: 0
+    clean-disabled: true
+    validate-migration-naming: true
+  mail:
+    host: ${PENTAGO_MAIL_HOST:localhost}
+    port: ${PENTAGO_MAIL_PORT:1025}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: ${PENTAGO_MAIL_STARTTLS:false}
+            required: ${PENTAGO_MAIL_STARTTLS:false}
+          ssl:
+            checkserveridentity: true
+          connectiontimeout: 3000
+          timeout: 3000
+          writetimeout: 3000
+server:
+  port: ${SERVER_PORT:8084}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+        liveness:
+          include: livenessState
+camel:
+  main:
+    name: ticketing-api
+logging:
+  pattern:
+    level: "%5p [${spring.application.name}]"
+
+pentago:
+  planning:
+    base-url: ${PENTAGO_PLANNING_BASE_URL:http://127.0.0.1:8081}
+  integration:
+    kafka:
+      brokers: ${PENTAGO_KAFKA_BROKERS:localhost:9092}
+  account:
+    base-url: ${PENTAGO_ACCOUNT_BASE_URL:http://127.0.0.1:8082}
+  ticketing:
+    public-base-url: ${PENTAGO_PUBLIC_BASE_URL:http://localhost:18080}
+    kafka:
+      enabled: ${PENTAGO_TICKETING_KAFKA_ENABLED:true}
+    payment:
+      maximum-amount: ${PENTAGO_PAYMENT_MAXIMUM:100.00}
+    mail:
+      from: ${PENTAGO_MAIL_FROM:bilhetes@pentago.local}
+    email:
+      retry-seconds: ${PENTAGO_EMAIL_RETRY_SECONDS:60,240,300}
+    erasure:
+      retry-seconds: ${PENTAGO_ERASURE_RETRY_SECONDS:15}
+    csrf:
+      secret: ${PENTAGO_TICKETING_CSRF_SECRET:}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: modules
+pentago:
+  modules:
+    enabled: true

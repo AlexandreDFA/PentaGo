@@ -1,0 +1,56 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - workers.yaml
+patches:
+  - path: resources.yaml
+  - path: worker-tls.yaml
+  - target:
+      kind: Deployment
+      name: account-api
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: account-api
+      spec:
+        template:
+          spec:
+            containers:
+              - name: account-api
+                env:
+                  - name: PENTAGO_SESSION_SECURE
+                    value: "true"
+  - target:
+      kind: Deployment
+      name: ingestion
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: ingestion
+      spec:
+        template:
+          spec:
+            containers:
+              - name: ingestion
+                env:
+                  - name: PENTAGO_REALTIME_POLL_SECONDS
+                    value: "20"
+                  - name: PENTAGO_REALTIME_TRIP_UPDATES_POLL_SECONDS
+                    value: "20"
+                  - name: PENTAGO_REALTIME_VEHICLE_POSITIONS_POLL_SECONDS
+                    value: "20"
+                  - name: PENTAGO_INGESTION_ROLE
+                    value: coordinator
+                  - name: PENTAGO_PIPELINE_PARTITIONS
+                    value: "4"
+                  - name: PENTAGO_PIPELINE_CONSUMERS
+                    value: "4"
+                  - name: PENTAGO_PIPELINE_DOWNLOADS
+                    value: "3"
+                  - name: PENTAGO_PIPELINE_BACKGROUND
+                    value: "1"
+                  - name: PENTAGO_MAX_ACTIVE_FEEDS
+                    value: "4"

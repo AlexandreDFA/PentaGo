@@ -1,0 +1,12 @@
+**/.git
+**/target
+**/.env*
+**/node_modules
+**/secrets
+docs
+data
+logs
+backups
+.mvn-cache
+.local
+.tools

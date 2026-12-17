@@ -1,0 +1,10 @@
+FROM eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c
+ARG APP
+RUN if [ "$APP" = "ingestion" ]; then apt-get update && apt-get install -y --no-install-recommends osmium-tool=1.19.0-1build1 && rm -rf /var/lib/apt/lists/*; fi
+COPY --chmod=0644 application.jar /app/application.jar
+COPY --chmod=0644 prepare-osm.sh /app/prepare-osm.sh
+RUN chmod 0755 /app
+USER 10001:10001
+ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx384m -XX:MaxMetaspaceSize=192m"
+ENV SERVER_ADDRESS=0.0.0.0 SERVER_PORT=8080
+ENTRYPOINT ["java","-jar","/app/application.jar"]
