@@ -6,6 +6,60 @@ Inclui uma área de gestão dos dados de transporte.
 
 Os pagamentos e bilhetes são académicos e não têm validade comercial.
 
+## Tecnologias e versões
+
+Versões declaradas no código e na configuração desta entrega. O instalador obtém
+as ferramentas e imagens indicadas; esta lista não representa uma atualização de
+dependências nem a versão atualmente instalada numa VM existente.
+
+| Tecnologia | Versão definida | Utilização |
+| --- | --- | --- |
+| Java / Eclipse Temurin | 25 | Compilação e execução das quatro aplicações backend. |
+| Apache Maven | 3.9.16 | Build do monorepo; também definido no Maven Wrapper. |
+| Maven Wrapper | 3.3.4 | Lançadores `mvnw` e `mvnw.cmd` para desenvolvimento direto. |
+| Spring Boot | 4.1.3 | Configuração das aplicações, APIs, segurança e acesso a dados. |
+| Apache Camel | 4.22.3 | Rotas de processamento e integração, incluindo os filtros do P7. |
+| Apache Kafka | 4.3.2 | Transporte de mensagens e de blocos de artefactos entre os filtros. |
+| MySQL | 8.4.13.1 | Persistência dos dados de mobilidade, contas, favoritos e bilhética. |
+| MOTIS | 2.11.4 | Planeamento multimodal, percursos pedonais e cálculo tarifário. |
+| MobilityData GTFS Validator | 8.0.1 | Validação dos ficheiros GTFS originais e preparados. |
+| GTFS Realtime Bindings | 0.2.0 | Leitura dos feeds GTFS-RT em Protocol Buffers. |
+| Apache Commons CSV | 1.14.1 | Leitura e escrita dos dados tabulares GTFS. |
+| JTS Topology Suite | 1.20.0 | Operações geográficas e associação das paragens aos municípios. |
+| osmium-tool | 1.19.0-1build1 | Preparação do extrato OSM na imagem de ingestion. |
+| React / React DOM | 19.3.1 | Interface do passageiro e backoffice. |
+| TypeScript | 7.0.2 | Verificação de tipos do frontend. |
+| Vite | 8.4.2 | Desenvolvimento e build do frontend. |
+| MapLibre GL JS | 6.22.0 | Mapas, percursos, paragens e veículos. |
+| Node.js | 22.22.2 | Build do frontend e execução dos auxiliares JavaScript. |
+| k3d | 5.9.0 | Criação do cluster Kubernetes em contentores Docker. |
+| K3s / Kubernetes | v1.35.5-k3s1 | Execução dos serviços, volumes, Jobs e escalabilidade por HPA. |
+| kubectl | 1.35.5 | Administração do cluster pelos scripts. |
+| OpenPDF | 2.0.3 | Geração do PDF do bilhete simulado. |
+| ZXing | 3.5.3 | Geração do código QR do bilhete. |
+| Bouncy Castle | 1.87 | Suporte criptográfico à proteção de palavras-passe. |
+| ArchUnit | 1.4.2 | Testes das regras de organização e dependências do código. |
+
+O Nginx serve o frontend e assegura os proxies TLS; o Mailpit recebe os emails
+de demonstração. As suas imagens estão fixadas por digest SHA-256, sem uma tag
+de versão numérica: `nginx@sha256:a3554c0d…` e
+`axllent/mailpit@sha256:1c0beb8d…`. Os identificadores completos encontram-se em
+[frontend/Dockerfile](frontend/Dockerfile) e
+[infrastructure/kubernetes/base/resources.yaml](infrastructure/kubernetes/base/resources.yaml).
+
+As versões podem ser conferidas em [pom.xml](pom.xml), nos POM dos módulos,
+[frontend/package.json](frontend/package.json),
+[frontend/package-lock.json](frontend/package-lock.json),
+[infrastructure/docker/compose.build.yaml](infrastructure/docker/compose.build.yaml),
+[infrastructure/docker/Dockerfile.prebuilt](infrastructure/docker/Dockerfile.prebuilt),
+[scripts/local-tools.sh](scripts/local-tools.sh) e
+[scripts/local-cluster.sh](scripts/local-cluster.sh). As imagens com digest mantêm
+também a identificação exata do conteúdo utilizado.
+
+Docker e Docker Compose v2 são pré-requisitos do anfitrião; o projeto não fixa
+uma versão exata do Docker Engine. Java, Maven, Node.js, k3d e kubectl não precisam
+de ser instalados manualmente para seguir o procedimento normal de instalação.
+
 ## Requisitos
 
 - **Linux de 64 bits, arquitetura x86_64**, também designada **AMD64**. Funciona
