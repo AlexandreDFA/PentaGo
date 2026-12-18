@@ -53,8 +53,10 @@ public final class CandidateVerifier {
             findings.insert(operation,"dataset","ERROR","GTFS_INVALID",Errors.brief(error),"PREPARED",true);
         } catch (RuntimeException error) { throw error; }
         catch (Exception error) { throw new IllegalStateException("Falha na validação do candidato recebido por Kafka",error); }
-        var result = new java.util.LinkedHashMap<String,Object>(message.content());
-        result.remove("ref_staging"); result.remove("ref_candidato");
+        var result = message.selectContent("id_conjunto","versao_base","total_registos","inserir","modificar","eliminar",
+            "versao_map","publicacao_base","checksum_sha256","semantic_hash","perfil_validacao","perfil_preparacao");
+        long total = pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"total_registos");
+        result.put("sem_alteracoes",message.unchanged(total));
         long preparation = pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"bloqueios_preparacao");
         result.put("n_criticos",Math.addExact(preparation,findings.blockingCount(operation)));
         tx.executeWithoutResult(status -> {

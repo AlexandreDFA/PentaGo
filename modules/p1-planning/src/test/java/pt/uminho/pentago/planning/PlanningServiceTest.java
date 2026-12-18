@@ -81,6 +81,7 @@ class PlanningServiceTest {
         when(motis.get(eq("http://captured-engine"),eq("/api/v6/plan"),anyMap())).thenReturn(Map.of("itineraries",List.of(itinerary("BUS",0,false)),"direct",List.of(itinerary("WALK",500,false))));
         var result=service.determine(search);
         assertThat(result.get("publicacao")).isEqualTo(2L);assertThat(result.get("resultado")).isEqualTo("sucesso");
+        assertThat(result.get("estado")).isEqualTo("OK");
         @SuppressWarnings("unchecked")var journeys=(List<Map<String,Object>>)result.get("percursos");assertThat(journeys).hasSize(1);
         assertThat(journeys.getFirst()).doesNotContainKeys("preco_total","preco");
         verify(db,times(1)).queryForList(startsWith("SELECT p.id,p.dataset_id"));
@@ -102,6 +103,8 @@ class PlanningServiceTest {
         var original=Map.<String,Object>of("id_pesquisa","same-search","percursos",List.of(unknown));
         assertThat((List<?>)service.filter(original,Map.of()).get("percursos")).hasSize(1);
         assertThat((List<?>)service.filter(original,Map.of("max_distancia_pe",100)).get("percursos")).isEmpty();
+        assertThat(service.filter(original,Map.of("max_distancia_pe",100)))
+            .containsEntry("estado","OK").containsEntry("resultado","sem_percursos_filtrados");
     }
     @Test void removesOnlyTheExactCancelledNativeTripInstance(){
         var db=mock(JdbcTemplate.class);var motis=mock(MotisClient.class);

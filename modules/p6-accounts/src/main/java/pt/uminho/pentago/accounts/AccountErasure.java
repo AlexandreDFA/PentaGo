@@ -100,12 +100,15 @@ public class AccountErasure extends RouteBuilder {
         Map<String,Object> data;
         try {@SuppressWarnings("unchecked")var parsed=(Map<String,Object>)json.readValue(message,Map.class);data=Objects.requireNonNull(parsed);}
         catch(RuntimeException malformed){
-            outbox("pentago.contas.rejeitados","p6",Map.of("id_mensagem",UUID.randomUUID().toString(),"tipo","ERRO_PROCESSAMENTO","versao_esquema",1,"codigo","MENSAGEM_MALFORMADA","descricao_sanitizada","Resultado de eliminação ilegível"));return;
+            rejectResult("Resultado de eliminação ilegível");return;
         }
         String operation=Objects.toString(data.get("id_operacao"),""),component=Objects.toString(data.get("origem"),"");
         String command=Objects.toString(data.get("id_comando"),""),result=Objects.toString(data.get("resultado"),"");
-        if(!(data.get("versao_esquema") instanceof Number version)||version.intValue()!=1||!"RESULTADO_ELIMINACAO".equals(data.get("tipo"))||!Set.of("P4","P8").contains(component)
-            ||!"CONCLUIDO".equals(data.get("estado"))||!Set.of("ELIMINADO","ANONIMIZADO","CONSERVADO_POR_OBRIGACAO","NAO_APLICAVEL").contains(result))return;
+        if(!(data.get("versao_esquema") instanceof Number version)||version.doubleValue()!=1||!"RESULTADO_ELIMINACAO".equals(data.get("tipo"))||!Set.of("P4","P8").contains(component)
+            ||operation.isBlank()||command.isBlank()||!(data.get("id_conta") instanceof String accountId)||accountId.isBlank()
+            ||!"CONCLUIDO".equals(data.get("estado"))||!Set.of("ELIMINADO","ANONIMIZADO","CONSERVADO_POR_OBRIGACAO","NAO_APLICAVEL").contains(result)){
+            rejectResult("Envelope de resultado de eliminação inválido");return;
+        }
         tx.executeWithoutResult(status->{
             // Serialize the last acknowledgements: both must be visible before completion.
             var rows=db.queryForList("SELECT account_id,state FROM account_operation WHERE id_operacao=? FOR UPDATE",operation);
@@ -121,6 +124,9 @@ public class AccountErasure extends RouteBuilder {
             }
         });
         // Transaction failures propagate to Kafka; no offset is acknowledged.
+    }
+    private void rejectResult(String description){
+        outbox("pentago.contas.rejeitados","p6",Map.of("id_mensagem",UUID.randomUUID().toString(),"tipo","ERRO_PROCESSAMENTO","versao_esquema",1,"codigo","MENSAGEM_MALFORMADA","descricao_sanitizada",description));
     }
     private void publish(){
         var rows=db.queryForList("SELECT id,topic,message_key,payload FROM account_outbox WHERE published_at IS NULL AND available_at<=CURRENT_TIMESTAMP(6) ORDER BY created_at LIMIT 50");

@@ -31,6 +31,7 @@ public final class ProposalService {
         long changed=pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"modificar");
         long removed=pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"eliminar");
         if (Math.addExact(Math.addExact(inserted,changed),removed)!=total) throw new IllegalArgumentException("Totais do lote inconsistentes");
+        boolean unchanged=message.unchanged(total);
         java.util.UUID.fromString(message.string("versao_map"));
         Object base=message.get("publicacao_base");
         Long publication=base==null?null:pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"publicacao_base");
@@ -39,15 +40,16 @@ public final class ProposalService {
         boolean apt=critical==0;
         if (!Objects.equals(message.string("resultado"),apt?"Apto":"Bloqueado"))
             throw new IllegalArgumentException("Veredito incompatível com a validação");
-        String state=apt?(total==0?"UNCHANGED":"PENDING"):"BLOCKED";
+        String state=apt?(unchanged?"UNCHANGED":"PENDING"):"BLOCKED";
         db.update("INSERT INTO update_proposal(operation_id,base_publication,state) VALUES (?,?,?)",message.operationId(),publication,state);
         if (apt && total>0) {
-            var proposal=new java.util.LinkedHashMap<String,Object>(message.content());
+            var proposal=message.selectContent("total_registos","versao_map","publicacao_base");
+            proposal.put("publicacao_base",publication);
             proposal.put("estado","pendente_confirmacao");
             proposal.put("ref_alteracoes","/api/admin/importacoes/"+message.operationId()+"/diferencas");
             proposal.put("ref_validacao","/api/admin/importacoes/"+message.operationId()+"/erros");
             proposal.put("ref_transformacoes","/api/admin/importacoes/"+message.operationId()+"/transformacoes");
-            proposal.put("resumo",java.util.List.of(Map.of("inserted",inserted,"changed",changed,"removed",removed)));
+            proposal.put("resumo",Map.of("inserir",inserted,"modificar",changed,"eliminar",removed));
             outbox.enqueue("propostas",message.operationId(),message.feed(),"PROPOSTA",proposal);
         }
     }

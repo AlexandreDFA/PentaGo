@@ -22,6 +22,7 @@ class AutonomousFiltersTest {
         fields.put("versao_esquema",4);fields.put("protocolo",4);fields.put("id_lote","00000000-0000-0000-0000-000000000001");
         fields.put("id_mensagem","00000000-0000-0000-0000-000000000002");fields.put("id_conjunto_dados","tub");
         fields.put("tipo","VERIFICACAO_CONCLUIDA");fields.put("n_criticos",critical);
+        fields.put("sha256","a".repeat(64));fields.put("perfil_validacao","fixture");
         fields.put("total_registos",5);fields.put("inserir",3);fields.put("modificar",1);fields.put("eliminar",1);
         fields.put("versao_map","00000000-0000-0000-0000-000000000003");fields.put("publicacao_base",3);
         return PipelineMessage.from(fields);
@@ -34,6 +35,8 @@ class AutonomousFiltersTest {
         assertThat(ValidationClassifier.outputs(message(2))).extracting(ValidationClassifier.Output::channel)
             .containsExactly("aptos","erros-validacao");
         assertThatThrownBy(()->ValidationClassifier.outputs(message(-1))).isInstanceOf(IllegalArgumentException.class);
+        var data=ValidationClassifier.outputs(message(0)).getFirst().data();
+        assertThat(data).containsEntry("sem_alteracoes",false).doesNotContainKeys("sha256","perfil_validacao","protocolo");
     }
 
     @Test void proposalDoesNotQueryOtherFiltersAndRejectsInconsistentTotals() {
@@ -47,13 +50,42 @@ class AutonomousFiltersTest {
         fields.put("id_mensagem",message(0).id());
         fields.put("tipo","VEREDITO_LOTE");fields.put("resultado","Apto");
         service.prepare(PipelineMessage.from(fields));
-        verify(outbox).enqueue(eq("propostas"),anyString(),eq("tub"),eq("PROPOSTA"),anyMap());
+        verify(outbox).enqueue(eq("propostas"),anyString(),eq("tub"),eq("PROPOSTA"),argThat(body->{
+            assertThat(body.keySet()).containsExactlyInAnyOrder("estado","total_registos","versao_map","publicacao_base",
+                "resumo","ref_alteracoes","ref_validacao","ref_transformacoes");
+            assertThat(body.get("resumo")).isEqualTo(java.util.Map.of("inserir",3L,"modificar",1L,"eliminar",1L));
+            return true;
+        }));
         clearInvocations(db,outbox);fields.put("total_registos",6);
         assertThatThrownBy(()->service.prepare(PipelineMessage.from(fields))).isInstanceOf(IllegalArgumentException.class);
         verifyNoInteractions(db,outbox);
         fields.put("total_registos",5);fields.put("publicacao_base","3");
         assertThatThrownBy(()->service.prepare(PipelineMessage.from(fields))).isInstanceOf(IllegalArgumentException.class);
         verifyNoInteractions(db,outbox);
+    }
+
+    @Test void inconsistentNoChangesFlagIsRejectedBeforePersistence() {
+        var fields=new LinkedHashMap<String,Object>(message(0).content());
+        fields.put("versao_esquema",4);fields.put("id_lote",message(0).operationId());fields.put("id_conjunto_dados","tub");
+        fields.put("id_mensagem",message(0).id());fields.put("tipo","VEREDITO_LOTE");fields.put("resultado","Apto");
+        var db=mock(JdbcTemplate.class);var outbox=mock(Outbox.class);var service=new ProposalService(db,null,outbox);
+        for(Object flag:java.util.List.of(true,"false")) {
+            fields.put("sem_alteracoes",flag);
+            assertThatThrownBy(()->service.prepare(PipelineMessage.from(fields))).isInstanceOf(IllegalArgumentException.class);
+        }
+        verifyNoInteractions(db,outbox);
+    }
+
+    @Test void emptyChangeSetDoesNotCreateAnApprovalProposal() {
+        var fields=new LinkedHashMap<String,Object>(message(0).content());
+        fields.put("versao_esquema",4);fields.put("id_lote",message(0).operationId());fields.put("id_conjunto_dados","tub");
+        fields.put("id_mensagem",message(0).id());fields.put("tipo","VEREDITO_LOTE");fields.put("resultado","Apto");
+        for(String key:java.util.List.of("total_registos","inserir","modificar","eliminar"))fields.put(key,0L);
+        fields.put("sem_alteracoes",true);
+        var db=mock(JdbcTemplate.class);var outbox=mock(Outbox.class);
+        new ProposalService(db,null,outbox).prepare(PipelineMessage.from(fields));
+        verify(db).update(anyString(),anyString(),eq(3L),eq("UNCHANGED"));
+        verifyNoInteractions(outbox);
     }
 
     @Test void missingValidationCountCannotBecomeAnApprovedProposal() {

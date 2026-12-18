@@ -64,6 +64,22 @@ public final class PipelineMessage {
     public Map<String, Object> content() {
         var result = new LinkedHashMap<>(fields);
         for (String key : ENVELOPE_KEYS) result.remove(key);
+        result.remove("protocolo"); // Redundant legacy copy of versao_esquema; still readable on input.
         return result;
+    }
+
+    /** Forward only the business context required by the next filter. */
+    public Map<String, Object> selectContent(String... keys) {
+        var result = new LinkedHashMap<String,Object>();
+        for (String key : keys) if (fields.get(key) != null) result.put(key, fields.get(key));
+        return result;
+    }
+
+    /** Older v4 messages omitted this flag; their authoritative total remains sufficient. */
+    public boolean unchanged(long total) {
+        if (fields.containsKey("sem_alteracoes") &&
+                (!(fields.get("sem_alteracoes") instanceof Boolean flag) || flag != (total == 0)))
+            throw new IllegalArgumentException("sem_alteracoes incompatível com total_registos");
+        return total == 0;
     }
 }

@@ -1,6 +1,5 @@
 package pt.uminho.pentago.ingestion.validation;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 import pt.uminho.pentago.ingestion.messaging.Outbox;
 import pt.uminho.pentago.ingestion.messaging.PipelineMessage;
@@ -28,11 +27,14 @@ public final class ValidationClassifier {
         if (!"VERIFICACAO_CONCLUIDA".equals(message.type()))
             throw new IllegalArgumentException("Tipo de verificação desconhecido");
         long critical = pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"n_criticos");
-        var data = new LinkedHashMap<String,Object>(message.content());
+        var data = message.selectContent("id_conjunto","versao_base","total_registos","inserir","modificar","eliminar",
+            "versao_map","publicacao_base","n_criticos");
+        long total = pt.uminho.pentago.ingestion.messaging.ArtifactChannel.requiredNumber(message,"total_registos");
+        data.put("sem_alteracoes",message.unchanged(total));
         data.put("resultado", critical == 0 ? "Apto" : "Bloqueado");
         if (critical == 0) return java.util.List.of(new Output("aptos","VEREDITO_LOTE",data));
         return java.util.List.of(new Output("aptos","VEREDITO_LOTE",data),
-            new Output("erros-validacao","ERROS_VALIDACAO",Map.of("protocolo",4,"n_criticos",critical,
+            new Output("erros-validacao","ERROS_VALIDACAO",Map.of("n_criticos",critical,
                 "resultado_lote","bloqueado","ref_validacao","/api/admin/importacoes/"+message.operationId()+"/erros")));
     }
 }

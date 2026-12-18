@@ -125,7 +125,7 @@ public final class FeedAcquisitionService {
                     db.update("UPDATE feed_source SET etag=COALESCE(?,etag),last_modified=COALESCE(?,last_modified) "
                         + "WHERE id=?", finalEtag, finalModified, selectedSource);
                 {
-                    var receipt = new java.util.LinkedHashMap<String, Object>(message.content());
+                    var receipt = message.selectContent("versao_base","publicacao_base");
                     receipt.put("checksum_sha256", hash);
                     receipt.put("versao_map", version);
                     receipt.put("source_id", selectedSource);

@@ -161,7 +161,6 @@ public final class ProgrammedPipeline {
                 java.sql.Timestamp.from(Instant.now().plusSeconds(1800)));
             var request = new LinkedHashMap<String, Object>();
             request.put("id_pedido", operationId);
-            request.put("protocolo",4);
             if (simulateSupplier) request.put("simulacao",pt.uminho.pentago.ingestion.acquisition.SupplierFailures.SIMULATION);
             if (base != null) request.put("publicacao_base",base);
             var previous = base == null ? List.<String>of() : db.queryForList("SELECT df.version_id FROM publication p JOIN dataset_feed df ON df.dataset_id=p.dataset_id WHERE p.id=? AND df.feed_id=?",String.class,base,feed);
@@ -239,11 +238,11 @@ public final class ProgrammedPipeline {
             PipelineStates.requireWithinDeadline(db,message.operationId());
             if(java.util.Set.of("comparar-dados","verificar-dados").contains(stage)) {
                 String receiver=stage.equals("comparar-dados")?"comparison":"verification";
-                if(pt.uminho.pentago.ingestion.messaging.ArtifactChannel.BLOCK.equals(message.type())) {
+                String expectedType=stage.equals("comparar-dados")?pt.uminho.pentago.ingestion.messaging.ArtifactChannel.RECEIVED:pt.uminho.pentago.ingestion.messaging.ArtifactChannel.DIFFERENCES;
+                String transport=pt.uminho.pentago.ingestion.messaging.ArtifactChannel.transportType(message,expectedType);
+                if(pt.uminho.pentago.ingestion.messaging.ArtifactChannel.BLOCK.equals(transport)) {
                     channel.receive(receiver,message); return;
                 }
-                if(!pt.uminho.pentago.ingestion.messaging.ArtifactChannel.END.equals(message.type()))
-                    throw new IllegalArgumentException("Manifesto de artefacto esperado");
                 if(Boolean.TRUE.equals(db.queryForObject("SELECT EXISTS(SELECT 1 FROM pipeline_inbox WHERE consumer=? AND message_id=?)",Boolean.class,stage,message.id())))return;
                 try {
                     var fields=new LinkedHashMap<String,Object>(parse(payload));
@@ -328,15 +327,31 @@ public final class ProgrammedPipeline {
             String feed = db.queryForObject(
                 "SELECT feed_id FROM import_operation WHERE id=?", String.class, operationId);
             outbox.enqueue("rejeitados", operationId, feed, "ERRO_PROCESSAMENTO",
-                Map.of("protocolo",4,"codigo", Errors.brief(error).contains("LOTE_EXPIRADO")?"LOTE_EXPIRADO":pt.uminho.pentago.ingestion.acquisition.SupplierFailures.unavailable(error)?"FORNECEDOR_INDISPONIVEL":"ERRO_INTERNO", "descricao", Errors.brief(error), "tentativas", 4,
-                    "id_mensagem_original",Objects.toString(originalMessage,""),"topico_original",Objects.toString(originalTopic,""),"componente",component,
-                    "mensagem_original",originalPayload));
+                rejection(error,originalMessage,originalTopic,component,originalPayload));
         });
     }
 
     public void rejectMalformed(String original,Throwable error,String topic,String stage) {
+        String originalId=null;
+        try { originalId=Objects.toString(parse(original).get("id_mensagem"),null); }
+        catch(RuntimeException malformed) { /* Unreadable envelopes have no recoverable message ID. */ }
         outbox.enqueue("rejeitados",UUID.randomUUID().toString(),"desconhecido","ERRO_PROCESSAMENTO",
-            Map.of("protocolo",4,"mensagem_original",original,"descricao",Errors.brief(error),"componente",stage,"topico_original",Objects.toString(topic,"")));
+            rejection(error,originalId,topic,stage,original));
+    }
+
+    private static Map<String,Object> rejection(Throwable error,String originalId,String topic,String stage,String original){
+        var rejected=new LinkedHashMap<String,Object>();
+        rejected.put("id_mensagem_original",originalId==null||originalId.isBlank()?null:originalId);
+        rejected.put("mensagem_original",Objects.toString(original,""));
+        rejected.put("codigo",errorCode(error));rejected.put("tentativas",4);
+        rejected.put("descricao",Errors.brief(error));rejected.put("componente",Objects.toString(stage,""));
+        rejected.put("topico_original",Objects.toString(topic,""));
+        return rejected;
+    }
+
+    private static String errorCode(Throwable error) {
+        return Errors.brief(error).contains("LOTE_EXPIRADO")?"LOTE_EXPIRADO":
+            pt.uminho.pentago.ingestion.acquisition.SupplierFailures.unavailable(error)?"FORNECEDOR_INDISPONIVEL":"ERRO_INTERNO";
     }
 
     public static String brief(Throwable error) {

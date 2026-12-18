@@ -13,6 +13,8 @@ import pt.uminho.pentago.ingestion.canonical.CanonicalGtfs;
 
 /** Bounded binary blocks over Kafka. Each receiver owns its durable block store. */
 public final class ArtifactChannel {
+    public static final String RECEIVED = "LOTE_RECEBIDO";
+    public static final String DIFFERENCES = "CONJUNTO_DIFERENCAS";
     public static final String BLOCK = "BLOCO_ARTEFACTO";
     public static final String END = "ARTEFACTO_COMPLETO";
     private static final long MAX_BYTES = 1024L * 1024 * 1024;
@@ -26,6 +28,11 @@ public final class ArtifactChannel {
     }
 
     public void send(String topic, PipelineMessage input, Path file, Map<String, Object> metadata) throws IOException {
+        String type = switch (topic) {
+            case "recebidos" -> RECEIVED;
+            case "diferencas" -> DIFFERENCES;
+            default -> throw new IllegalArgumentException("Canal de artefacto desconhecido");
+        };
         long size = Files.size(file);
         if (size < 1 || size > MAX_BYTES) throw new IllegalArgumentException("Tamanho do artefacto inválido");
         String hash = CanonicalGtfs.fileHash(file);
@@ -33,14 +40,28 @@ public final class ArtifactChannel {
         try (InputStream stream = Files.newInputStream(file)) {
             byte[] bytes;
             while ((bytes = stream.readNBytes(blockBytes)).length > 0) {
-                outbox.enqueue(topic, input.operationId(), input.feed(), BLOCK, Map.of(
-                    "protocolo", 4, "sha256", hash, "indice", index++,
+                outbox.enqueue(topic, input.operationId(), input.feed(), type, Map.of(
+                    "tipo_transporte", BLOCK, "sha256", hash, "indice", index++,
                     "dados", Base64.getEncoder().encodeToString(bytes)));
             }
         }
         var end = new LinkedHashMap<String, Object>(metadata);
-        end.put("protocolo", 4); end.put("sha256", hash); end.put("blocos", index); end.put("bytes", size);
-        outbox.enqueue(topic, input.operationId(), input.feed(), END, end);
+        end.put("tipo_transporte", END);
+        end.put("sha256", hash); end.put("blocos", index); end.put("bytes", size);
+        outbox.enqueue(topic, input.operationId(), input.feed(), type, end);
+    }
+
+    /** Read pending v4 messages with their previous transport-only type, without accepting v3. */
+    public static String transportType(PipelineMessage message, String expectedType) {
+        message.requireV4();
+        String type = message.type();
+        if (expectedType.equals(type)) {
+            String transport = message.string("tipo_transporte");
+            if (BLOCK.equals(transport) || END.equals(transport)) return transport;
+        } else if (message.get("tipo_transporte") == null && (BLOCK.equals(type) || END.equals(type))) {
+            return type;
+        }
+        throw new IllegalArgumentException("Tipo de mensagem ou transporte incompatível com " + expectedType);
     }
 
     /** A redelivery must contain the same bytes, not merely the same block number. */

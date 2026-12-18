@@ -20,7 +20,8 @@ class ProgrammedKafkaIT {
   byte[] zip=fixture();var http=com.sun.net.httpserver.HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);http.createContext("/tub.zip",r->{r.sendResponseHeaders(200,zip.length);r.getResponseBody().write(zip);r.close();});http.start();
   try(var mysql=new MySQLContainer("mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378").withDatabaseName("mobility");var kafka=new KafkaContainer("apache/kafka@sha256:852a0d49fc4e656b022e7f23785411802c9a088c78a7c5e39f33969de9c227a7").withEnv("KAFKA_AUTO_CREATE_TOPICS_ENABLE","false")){
    mysql.start();kafka.start();String op;
-   String[] args={"--spring.profiles.active=modules","--server.port=0","--server.address=127.0.0.1","--spring.application.name=ingestion-it","--spring.datasource.url="+mysql.getJdbcUrl(),"--spring.datasource.username="+mysql.getUsername(),"--spring.datasource.password="+mysql.getPassword(),"--spring.datasource.hikari.read-only=false","--spring.flyway.locations=classpath:db/migration/mobility","--spring.flyway.table=flyway_mobility_history","--pentago.kubernetes.api=http://127.0.0.1:9","--pentago.geography.enabled=false","--pentago.realtime.enabled=false","--pentago.schedule.enabled=false","--pentago.integration.kafka.brokers="+kafka.getBootstrapServers(),"--pentago.artifacts="+temp.toString(),"--PENTAGO_DB_PASSWORD=unused"};
+   // Keep the rejection assertion inside its 15 s window: production retries wait 5+10+20 s.
+   String[] args={"--spring.profiles.active=modules","--server.port=0","--server.address=127.0.0.1","--spring.application.name=ingestion-it","--spring.datasource.url="+mysql.getJdbcUrl(),"--spring.datasource.username="+mysql.getUsername(),"--spring.datasource.password="+mysql.getPassword(),"--spring.datasource.hikari.read-only=false","--spring.flyway.locations=classpath:db/migration/mobility","--spring.flyway.table=flyway_mobility_history","--pentago.kubernetes.api=http://127.0.0.1:9","--pentago.geography.enabled=false","--pentago.realtime.enabled=false","--pentago.schedule.enabled=false","--pentago.pipeline.retry-delay-ms=100","--pentago.pipeline.retry-max-delay-ms=500","--pentago.integration.kafka.brokers="+kafka.getBootstrapServers(),"--pentago.artifacts="+temp.toString(),"--PENTAGO_DB_PASSWORD=unused"};
    try(var app=new SpringApplicationBuilder(IngestionApplication.class).run(args)){
     var db=app.getBean(JdbcTemplate.class);db.update("UPDATE feed_source SET url=? WHERE id='tub-direct'","http://127.0.0.1:"+http.getAddress().getPort()+"/tub.zip");
     String unsupported=new tools.jackson.databind.ObjectMapper().writeValueAsString(Map.of("versao_esquema",3,"id_mensagem",UUID.randomUUID().toString(),"id_lote",UUID.randomUUID().toString(),"id_conjunto_dados","tub","tipo","FIM_LOTE"));
@@ -34,7 +35,32 @@ class ProgrammedKafkaIT {
     assertThat(db.queryForObject("SELECT total FROM change_set WHERE operation_id=?",Long.class,op)).isPositive();
     assertThat(db.queryForObject("SELECT COUNT(*) FROM change_record WHERE operation_id=?",Long.class,op))
         .isEqualTo(db.queryForObject("SELECT total FROM change_set WHERE operation_id=?",Long.class,op));
-    assertThat(db.queryForObject("SELECT COUNT(*) FROM pipeline_outbox WHERE topic='pentago.programados.diferencas' AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.tipo'))='ARTEFACTO_COMPLETO'",Integer.class)).isEqualTo(1);
+    for(var entry:Map.of("recebidos","LOTE_RECEBIDO","diferencas","CONJUNTO_DIFERENCAS").entrySet()){
+     String topic="pentago.programados."+entry.getKey();
+     assertThat(db.queryForObject("SELECT COUNT(*) FROM pipeline_outbox WHERE topic=? AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.tipo'))=? AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.tipo_transporte'))='ARTEFACTO_COMPLETO'",Integer.class,topic,entry.getValue())).isEqualTo(1);
+     assertThat(db.queryForObject("SELECT COUNT(*) FROM pipeline_outbox WHERE topic=? AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.tipo'))=? AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.tipo_transporte'))='BLOCO_ARTEFACTO'",Integer.class,topic,entry.getValue())).isPositive();
+     assertThat(db.queryForObject("SELECT COUNT(*) FROM pipeline_outbox WHERE topic=? AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.tipo'))<>?",Integer.class,topic,entry.getValue())).isZero();
+    }
+    var json=new tools.jackson.databind.ObjectMapper();
+    var proposal=json.readValue(db.queryForObject("SELECT payload FROM pipeline_outbox WHERE message_key=? AND topic='pentago.programados.propostas'",String.class,op),Map.class);
+    assertThat(proposal.get("resumo")).isInstanceOf(Map.class);
+    assertThat(proposal).containsKeys("publicacao_base");assertThat(proposal.get("publicacao_base")).isNull();
+    assertThat(((Map<?,?>)proposal.get("resumo")).keySet().stream().map(Object::toString).toList()).containsExactlyInAnyOrder("inserir","modificar","eliminar");
+    assertThat(proposal).doesNotContainKeys("protocolo","sha256","blocos","bytes","tipo_transporte","ref_original","perfil_validacao");
+    for(String topic:List.of("diferencas","verificados","aptos")) {
+     var payload=json.readValue(db.queryForObject("SELECT payload FROM pipeline_outbox WHERE message_key=? AND topic=? AND JSON_EXTRACT(payload,'$.total_registos') IS NOT NULL LIMIT 1",String.class,op,"pentago.programados."+topic),Map.class);
+     assertThat(payload).containsEntry("sem_alteracoes",false).doesNotContainKeys("protocolo","ref_original","source_url","origem");
+     if(!topic.equals("diferencas"))assertThat(payload).doesNotContainKeys("sha256","bytes","blocos","tipo_transporte","bloqueios_preparacao","original_invalido");
+    }
+    // Receipts must follow the renamed manifests so cleanup never retains completed transfers forever.
+    long acknowledgedUntil=System.nanoTime()+Duration.ofSeconds(10).toNanos();
+    while(System.nanoTime()<acknowledgedUntil && (db.queryForObject("SELECT COUNT(*) FROM transfer_receipt WHERE operation_id=?",Integer.class,op)<2
+      ||db.queryForObject("SELECT COUNT(*) FROM pipeline_outbox WHERE message_key=? AND sent=FALSE",Integer.class,op)>0))Thread.sleep(100);
+    assertThat(db.queryForObject("SELECT COUNT(*) FROM transfer_receipt WHERE operation_id=?",Integer.class,op)).isEqualTo(2);
+    app.getBean(pt.uminho.pentago.ingestion.messaging.TransportRetention.class).clean();
+    for(String table:List.of("comparison_transfer_block","verification_transfer_block"))
+     assertThat(db.queryForObject("SELECT COUNT(*) FROM "+table+" WHERE operation_id=?",Integer.class,op)).isZero();
+    assertThat(Files.isRegularFile(Path.of(db.queryForObject("SELECT artifact FROM feed_version WHERE id=(SELECT feed_version FROM import_operation WHERE id=?)",String.class,op)))).isTrue();
     assertThat(db.queryForObject("SELECT COUNT(*) FROM stop_time_version",Integer.class)).isZero();
    }
    try(var app=new SpringApplicationBuilder(IngestionApplication.class).run(args)){

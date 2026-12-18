@@ -71,6 +71,10 @@ detalhes, aprovar as propostas válidas e acompanhar a publicação. A construç
 do motor de percursos é automática; a aprovação dos dados pertence ao Gestor.
 Viagens e Rede só ficam disponíveis depois da primeira publicação ativa.
 
+Depois das aprovações, selecionar **Publicar aprovadas agora** na área Dados e
+confirmar o pedido. A publicação só fica ativa depois da preparação e verificação
+do motor de percursos; a interface apresenta o progresso e eventuais falhas.
+
 As atualizações posteriores preservam os dados publicados enquanto uma nova
 versão é preparada. Falhas dos fornecedores ficam registadas no Histórico.
 Preços ou posições desconhecidos não são inventados; uma tarifa incompleta

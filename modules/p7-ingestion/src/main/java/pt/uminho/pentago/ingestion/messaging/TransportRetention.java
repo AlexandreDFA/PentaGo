@@ -23,13 +23,14 @@ public final class TransportRetention {
 
     /** Called only after Kafka manual commit, and only for a durably completed input. */
     public void acknowledged(String stage, PipelineMessage message) {
-        if (!ArtifactChannel.END.equals(message.type())) return;
         String receiver=switch(stage) {
             case "comparar-dados" -> "comparison";
             case "verificar-dados" -> "verification";
             default -> null;
         };
         if(receiver==null)return;
+        String expected=stage.equals("comparar-dados")?ArtifactChannel.RECEIVED:ArtifactChannel.DIFFERENCES;
+        if (!ArtifactChannel.END.equals(ArtifactChannel.transportType(message,expected))) return;
         db.update("INSERT IGNORE INTO transfer_receipt(receiver,operation_id,artifact_hash,message_id) "
             +"SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM pipeline_inbox WHERE consumer=? AND message_id=?)",
             receiver,message.operationId(),message.string("sha256"),message.id(),stage,message.id());

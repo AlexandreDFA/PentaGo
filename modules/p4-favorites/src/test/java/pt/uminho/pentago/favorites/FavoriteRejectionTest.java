@@ -22,7 +22,7 @@ class FavoriteRejectionTest {
   ordered.verify(manager).commit(any());
   ordered.verify(commit).commit();
  }
- @Test void rejectsUnsupportedIncompleteAndUnreadableCommandsWithoutDeletingFavorites(){
+ @Test void rejectsUnsupportedIncompleteAndUnreadableCommandsWithoutDeletingFavorites() throws Exception {
   for(String body:java.util.List.of("not-json","null","[]","{}",
     "{\"tipo\":\"TRATAR_DADOS_CONTA\",\"destino\":\"P4\",\"id_conta\":\"account\",\"id_mensagem\":\"command\",\"id_operacao\":\"operation\",\"versao_esquema\":2}",
     "{\"tipo\":\"TRATAR_DADOS_CONTA\",\"destino\":\"P4\",\"id_conta\":\"account\",\"id_mensagem\":\"command\",\"id_operacao\":\"operation\",\"versao_esquema\":1.5}",
@@ -34,6 +34,10 @@ class FavoriteRejectionTest {
    var ordered=inOrder(db,commit);
    ordered.verify(db).update(startsWith("INSERT INTO account_outbox"),any(),eq("pentago.contas.rejeitados"),eq("p4"),any());
    ordered.verify(commit).commit();
+   var payload=org.mockito.ArgumentCaptor.forClass(String.class);
+   verify(db).update(startsWith("INSERT INTO account_outbox"),any(),eq("pentago.contas.rejeitados"),eq("p4"),payload.capture());
+   var rejected=new tools.jackson.databind.ObjectMapper().readValue(payload.getValue(),java.util.Map.class);
+   assertThat(rejected).containsKeys("descricao_sanitizada").doesNotContainKeys("descricao");
    verify(db,never()).update(startsWith("DELETE FROM favorite"),any(Object[].class));
   }
  }

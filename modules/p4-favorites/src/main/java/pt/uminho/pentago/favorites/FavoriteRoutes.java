@@ -90,7 +90,7 @@ public class FavoriteRoutes extends RouteBuilder {
         var rejected=new LinkedHashMap<String,Object>();
         rejected.put("id_mensagem",UUID.randomUUID().toString());rejected.put("tipo","ERRO_PROCESSAMENTO");rejected.put("versao_esquema",1);
         rejected.put("emitido_em",Instant.now().toString());rejected.put("topico_original","pentago.contas.eliminacao.p4");
-        rejected.put("componente","tratar-dados-P4");rejected.put("codigo",code);rejected.put("descricao","Comando de eliminação inválido");
+        rejected.put("componente","tratar-dados-P4");rejected.put("codigo",code);rejected.put("descricao_sanitizada","Comando de eliminação inválido");
         rejected.put("tentativas",1);
         db.update("INSERT INTO account_outbox(id,topic,message_key,payload) VALUES (?,?,?,?)",UUID.randomUUID().toString(),
             "pentago.contas.rejeitados","p4",json.writeValueAsString(rejected));

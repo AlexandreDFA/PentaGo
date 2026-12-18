@@ -19,6 +19,7 @@ class VehiclePositionsErrorsTest {
         var mvc=MockMvcBuilders.standaloneSetup(controller).setControllerAdvice(new TransportErrors()).build();
         mvc.perform(get("/api/p5/posicoes")).andExpect(status().isServiceUnavailable())
             .andExpect(jsonPath("$.codigo").value("FALHA_CARREGAMENTO"))
+            .andExpect(jsonPath("$.mensagem").isString()).andExpect(jsonPath("$.descricao").doesNotExist())
             .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("private database details"))));
     }
     @Test void absentSnapshotStaysExpiredWithoutInventingPositions() throws Exception {

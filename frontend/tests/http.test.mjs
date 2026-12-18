@@ -21,3 +21,10 @@ test('204 remains valid without a body', async t => {
   t.mock.method(globalThis, 'fetch', async () => new Response(null, {status:204}));
   assert.equal(await api('/api/example'), null);
 });
+test('canonical mensagem and legacy descricao errors remain readable', async t => {
+  for (const field of ['mensagem', 'descricao']) {
+    t.mock.method(globalThis, 'fetch', async () => Response.json({[field]:'Falha de consulta'}, {status:503}));
+    await assert.rejects(api('/api/p5/consultas'), e=>e instanceof ApiError && e.status===503 && e.message.includes('Falha de consulta'));
+    t.mock.restoreAll();
+  }
+});

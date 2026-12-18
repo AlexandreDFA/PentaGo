@@ -6,6 +6,24 @@ import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.*;
 
 class TicketDeliveryTest {
+ @Test void fractionalSchemasAreRejectedWithTheRightIdentifierAndDomain() throws Exception {
+  var db=mock(JdbcTemplate.class);
+  var service=new TicketingService(db,mock(org.springframework.transaction.PlatformTransactionManager.class),mock(PaymentGateway.class),mock(AccountClient.class),mock(org.apache.camel.ProducerTemplate.class),mock(TicketPdf.class),mock(TicketMailer.class),mock(JourneyConfirmation.class),"unused","60,240,300",15);
+  service.emit("{\"tipo\":\"PEDIDO_EMISSAO\",\"versao_esquema\":1.5,\"id_compra\":\"purchase\"}");
+  var payload=org.mockito.ArgumentCaptor.forClass(String.class);
+  verify(db).update(startsWith("INSERT INTO ticketing_outbox"),any(),eq(TicketingService.REJECTED),eq("purchase"),payload.capture(),any());
+  assertThat(new tools.jackson.databind.ObjectMapper().readValue(payload.getValue(),Map.class)).containsEntry("id_compra","purchase");
+  clearInvocations(db);
+  service.send("{\"tipo\":\"PEDIDO_ENVIO\",\"versao_esquema\":1.5,\"id_bilhete\":\"ticket\",\"id_compra\":\"purchase\"}");
+  verify(db).update(startsWith("INSERT INTO ticketing_outbox"),any(),eq(TicketingService.REJECTED),eq("ticket"),payload.capture(),any());
+  assertThat(new tools.jackson.databind.ObjectMapper().readValue(payload.getValue(),Map.class)).containsEntry("id_bilhete","ticket").doesNotContainKeys("id_compra");
+  clearInvocations(db);
+  service.reject("tratar-dados-P8",TicketingService.ERASURE,"account","MENSAGEM_MALFORMADA","Envelope inválido");
+  verify(db).update(startsWith("INSERT INTO ticketing_outbox"),any(),eq(TicketingService.CONTAS_REJECTED),eq("account"),payload.capture(),any());
+  assertThat(new tools.jackson.databind.ObjectMapper().readValue(payload.getValue(),Map.class))
+      .containsKeys("descricao_sanitizada").doesNotContainKeys("descricao","id_compra","id_bilhete");
+  verify(db,never()).queryForList(anyString(),any(Object[].class));
+ }
  @Test void performsInitialSendAndThreeRetriesWithoutAnotherTicket(){
   var db=mock(JdbcTemplate.class);var accounts=mock(AccountClient.class);var pdf=mock(TicketPdf.class);var mail=mock(TicketMailer.class);
   var row=Map.<String,Object>of("id_bilhete","ticket","id_compra","purchase","id_conta","account","estado","EMITIDO","percurso",Map.of());

@@ -58,8 +58,9 @@ class CertifiedGeographicReuseIT {
    PipelineMessage manifest=null;
    for(String payload:db.queryForList("SELECT payload FROM pipeline_outbox WHERE message_key=? ORDER BY sequence_id",String.class,reusable.operationId())){
     var message=PipelineMessage.from(json.readValue(payload,Map.class));
-    if(message.type().equals(ArtifactChannel.BLOCK))channel.receive("verification",message);
-    else if(message.type().equals(ArtifactChannel.END))manifest=message;
+    String transport=ArtifactChannel.transportType(message,ArtifactChannel.DIFFERENCES);
+    if(transport.equals(ArtifactChannel.BLOCK))channel.receive("verification",message);
+    else if(transport.equals(ArtifactChannel.END))manifest=message;
    }
    assertThat(manifest).isNotNull();assertThat(manifest.get("equivalente")).isEqualTo(true);
    Path received=channel.assemble("verification",manifest,temp.resolve("transport"));

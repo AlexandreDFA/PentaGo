@@ -188,7 +188,7 @@ public class TicketingService {
     // C2
     public void emit(String body){
         Map<String,Object> message=read(body);
-        if(!"PEDIDO_EMISSAO".equals(message.get("tipo"))||number(message.get("versao_esquema"))!=1){
+        if(!"PEDIDO_EMISSAO".equals(message.get("tipo"))||!supportedSchema(message)){
             reject("gerar-bilhete",EMISSION,key(message),"ESQUEMA_DESCONHECIDO","Mensagem de emissão desconhecida");return;
         }
         String purchaseId=text(message,"id_compra"),account=text(message,"id_conta");
@@ -225,8 +225,8 @@ public class TicketingService {
     // C3
     public void send(String body){
         Map<String,Object> message=read(body);
-        if(!"PEDIDO_ENVIO".equals(message.get("tipo"))||number(message.get("versao_esquema"))!=1){
-            reject("enviar-bilhete",SEND,key(message),"ESQUEMA_DESCONHECIDO","Mensagem de envio desconhecida");return;
+        if(!"PEDIDO_ENVIO".equals(message.get("tipo"))||!supportedSchema(message)){
+            reject("enviar-bilhete",SEND,Objects.toString(message.get("id_bilhete"),null),"ESQUEMA_DESCONHECIDO","Mensagem de envio desconhecida");return;
         }
         String ticketId=text(message,"id_bilhete"),account=text(message,"id_conta");
         int attempt=number(message.getOrDefault("tentativa",0));
@@ -262,7 +262,7 @@ public class TicketingService {
     // C4
     public void erase(String body){
         Map<String,Object> message=read(body);
-        if(!"TRATAR_DADOS_CONTA".equals(message.get("tipo"))||number(message.get("versao_esquema"))!=1||!"P8".equals(message.get("destino"))){
+        if(!"TRATAR_DADOS_CONTA".equals(message.get("tipo"))||!supportedSchema(message)||!"P8".equals(message.get("destino"))){
             rejectErasure(body,"MENSAGEM_MALFORMADA");return;
         }
         String command=text(message,"id_mensagem"),operation=text(message,"id_operacao"),account=text(message,"id_conta");
@@ -330,9 +330,10 @@ public class TicketingService {
         return next;
     }
     public void reject(String component,String topic,String key,String code,String description){
+        if(ERASURE.equals(topic)){error(component,description,key);return;}
         var error=new LinkedHashMap<String,Object>();
         error.put("id_mensagem",UUID.randomUUID().toString());error.put("tipo","ERRO_PROCESSAMENTO");error.put("versao_esquema",1);
-        error.put("id_compra",key);error.put("emitido_em",Instant.now().toString());error.put("topico_original",topic);
+        error.put(SEND.equals(topic)?"id_bilhete":"id_compra",key);error.put("emitido_em",Instant.now().toString());error.put("topico_original",topic);
         error.put("componente",component);error.put("codigo",code);error.put("descricao",description);
         outbox(REJECTED,key==null?"unknown":key,error,0);
     }
@@ -345,7 +346,7 @@ public class TicketingService {
         var error=new LinkedHashMap<String,Object>();
         error.put("id_mensagem",UUID.randomUUID().toString());error.put("tipo","ERRO_PROCESSAMENTO");error.put("versao_esquema",1);
         error.put("emitido_em",Instant.now().toString());error.put("topico_original",ERASURE);error.put("componente",component);
-        error.put("codigo","MENSAGEM_MALFORMADA");error.put("descricao",description);
+        error.put("codigo","MENSAGEM_MALFORMADA");error.put("descricao_sanitizada",description);
         outbox(CONTAS_REJECTED,key==null?"unknown":key.toString(),error,0);
     }
     private void outbox(String topic,String key,Map<String,Object> payload,long delaySeconds){
@@ -368,7 +369,15 @@ public class TicketingService {
         if(value instanceof Map<?,?> stop)return Map.of("nome",Objects.toString(stop.get("name"),Objects.toString(stop.get("nome"),"")),"id",Objects.toString(stop.get("id"),Objects.toString(stop.get("stopId"),"")));
         return Map.of("nome",Objects.toString(value,""));
     }
-    private static int number(Object value){return value instanceof Number n?n.intValue():Integer.parseInt(Objects.toString(value,"0"));}
+    private static boolean supportedSchema(Map<String,Object> message){return message.get("versao_esquema") instanceof Number version&&version.doubleValue()==1;}
+    private static int number(Object value){
+        if(value instanceof Number n){
+            if(n.doubleValue()!=n.longValue()||n.longValue()<Integer.MIN_VALUE||n.longValue()>Integer.MAX_VALUE)
+                throw new IllegalArgumentException("Campo inteiro inválido");
+            return n.intValue();
+        }
+        return Integer.parseInt(Objects.toString(value,"0"));
+    }
     private static String text(Map<String,Object> data,String field){Object value=data.get(field);if(value==null||value.toString().isBlank())throw new IllegalArgumentException("Campo em falta: "+field);return value.toString();}
     private static String key(Map<String,Object> data){return Objects.toString(data.get("id_compra"),Objects.toString(data.get("id_bilhete"),null));}
     private static String identifier(Object value,String fallback){

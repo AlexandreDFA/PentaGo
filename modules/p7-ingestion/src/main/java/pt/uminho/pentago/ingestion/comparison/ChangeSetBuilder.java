@@ -2,7 +2,6 @@ package pt.uminho.pentago.ingestion.comparison;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -143,12 +142,11 @@ public final class ChangeSetBuilder {
 
     private void sendCandidate(PipelineMessage message,String version,String base,long[] counts,boolean equivalent) {
             String operationId=message.operationId();
-            var metadata = new LinkedHashMap<String, Object>(message.content());
-            metadata.remove("ref_staging"); metadata.remove("ref_candidato");
-            metadata.remove("sha256"); metadata.remove("blocos"); metadata.remove("bytes");
+            var metadata = message.selectContent("checksum_sha256","versao_map","publicacao_base");
             metadata.put("versao_base", base == null ? "" : base);
             metadata.put("total_registos", counts[0]); metadata.put("inserir", counts[1]);
             metadata.put("modificar", counts[2]); metadata.put("eliminar", counts[3]);
+            metadata.put("sem_alteracoes", counts[0] == 0);
             metadata.put("id_conjunto",operationId); metadata.put("equivalente",equivalent);
             String semantic=db.queryForObject("SELECT semantic_hash FROM feed_version WHERE id=?",String.class,version);
             metadata.put("semantic_hash",semantic==null?"":semantic);

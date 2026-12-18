@@ -190,7 +190,7 @@ public final class PlanningService {
         var selected=originalJourneys.stream().filter(j->j.get("numero_transbordos") instanceof Number n&&n.intValue()<=transfers)
             .filter(j->JourneyQuality.reasonable((List<Map<String,Object>>)j.getOrDefault("etapas",List.of()),maxWaitSeconds))
             .filter(j->!filterDistance||(j.get("distancia_pe") instanceof Number n&&n.doubleValue()<=distance)).toList();
-        var result=new LinkedHashMap<>(original);result.put("percursos",selected);
+        var result=new LinkedHashMap<>(original);result.put("percursos",selected);result.put("estado","OK");
         result.put("id_pedido",identifier(criteria.get("id_pedido"),UUID.randomUUID().toString()));result.put("emitido_em",Instant.now().toString());
         result.put("prazo_pedido",Instant.now().plusSeconds(10).toString());
         result.put("resultado",selected.isEmpty()?(originalJourneys.isEmpty()?"sem_percursos":"sem_percursos_filtrados"):"sucesso");
