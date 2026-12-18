@@ -1,0 +1,25 @@
+[INFO] Running pt.uminho.pentago.foundation.RealtimeStateTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.333 s -- in pt.uminho.pentago.foundation.RealtimeStateTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.foundation.AccountsFavoritesIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.10 s -- in pt.uminho.pentago.foundation.AccountsFavoritesIT
+[INFO] Running pt.uminho.pentago.foundation.ArtifactChannelIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.13 s -- in pt.uminho.pentago.foundation.ArtifactChannelIT
+[INFO] Running pt.uminho.pentago.foundation.AutonomousPipelineIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.49 s -- in pt.uminho.pentago.foundation.AutonomousPipelineIT
+[INFO] Running pt.uminho.pentago.foundation.CertifiedGeographicReuseIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 46.19 s -- in pt.uminho.pentago.foundation.CertifiedGeographicReuseIT
+[INFO] Running pt.uminho.pentago.foundation.NetworkQueriesIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.83 s -- in pt.uminho.pentago.foundation.NetworkQueriesIT
+[INFO] Running pt.uminho.pentago.foundation.ProgrammedKafkaIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 127.5 s -- in pt.uminho.pentago.foundation.ProgrammedKafkaIT
+[INFO] Running pt.uminho.pentago.foundation.ServiceRejectionsIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.68 s -- in pt.uminho.pentago.foundation.ServiceRejectionsIT
+[INFO] Running pt.uminho.pentago.foundation.SpringTlsIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.91 s -- in pt.uminho.pentago.foundation.SpringTlsIT
+[INFO] Running pt.uminho.pentago.foundation.TicketingFlowIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.70 s -- in pt.uminho.pentago.foundation.TicketingFlowIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  05:59 min
+[INFO] Finished at: 2026-12-18T10:07:35Z

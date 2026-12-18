@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="pt.uminho.pentago.planning.PlanningServiceTest" time="1.681" tests="9" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="unknownWalkingDistanceIsNotTreatedAsZeroWhenFiltering" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="1.503">
+    </testcase>
+  <testcase name="mapStopsRejectsLargeAreasBeforeDatabaseAccess" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.013"/>
+  <testcase name="mapStopsUsesPublishedDatasetAndReportsTruncation" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.065"/>
+  <testcase name="removesOnlyTheExactCancelledNativeTripInstance" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.037"/>
+  <testcase name="pinsPublicationFiltersWalkingAndNeverFabricatesFareTotals" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.019"/>
+  <testcase name="invalidDateAndCoordinatesNeverReachTheEngine" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.005"/>
+  <testcase name="refreshWithoutFaresUsesExactTripAndBoardingMargin" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.007"/>
+  <testcase name="reconfirmsCapturedDatasetAndIgnoresClientFares" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.004"/>
+  <testcase name="attachesThePublishedOperatorWebsiteToEachTransitStageWithoutExtraLookupsPerAlternative" classname="pt.uminho.pentago.planning.PlanningServiceTest" time="0.009"/>
+</testsuite>

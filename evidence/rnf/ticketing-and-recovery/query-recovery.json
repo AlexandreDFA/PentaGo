@@ -1,0 +1,9 @@
+{
+  "recoveryMs" : 7108.349628,
+  "schema" : 1,
+  "publicationPreserved" : true,
+  "scope" : "Local isolated real mobility executable JAR, HTTPS/MySQL TLS. 20 controlled overload responses, 50 reads across prepared SQL snapshots, SIGKILL and fresh JVM relaunch with unchanged SQL/configuration. No GCP pods, imports or MOTIS builds changed.",
+  "overloadMaxMs" : 31.315598,
+  "overloadMs" : [ 31.315598, 22.648079, 22.057749, 21.898839, 23.667419, 21.736958, 21.105899, 19.561268, 22.550148, 21.159088, 21.028079, 19.721008, 18.072519, 17.360959, 19.558968, 18.280278, 18.094619, 20.181329, 18.344919, 18.058629 ],
+  "snapshotQueries" : 50
+}

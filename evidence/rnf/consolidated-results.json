@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-18",
+  "scope": "Consolidação do grupo a partir das rondas publicadas e observações da equipa; não representa uma nova execução dos testes.",
+  "requirements": [
+    {
+      "id": "RNF01",
+      "result": "Passou",
+      "explanation": "Pesquisa textual. Em 30 pesquisas sequenciais no browser, o tempo até à apresentação dos resultados foi de 208,2 ms no percentil 95 e 213,2 ms no percentil 99. Ambos ficaram abaixo dos limites de 5 s e 10 s, respetivamente. A medição foi realizada com a cache quente."
+    },
+    {
+      "id": "RNF02",
+      "result": "Passou",
+      "explanation": "Cálculo multimodal. O motor de percursos apresentou um percentil 95 de 62,9 ms em 1 206 amostras recolhidas no ensaio HTTP com 100 utilizadores. O resultado ficou abaixo do limite de 3 s. Esta medição corresponde ao cálculo no motor, separado do tempo de apresentação na interface."
+    },
+    {
+      "id": "RNF03",
+      "result": "Passou",
+      "explanation": "Consulta de informação. Foram avaliadas consultas ao catálogo, às variantes, aos percursos, aos horários e às paragens. O maior percentil 95 entre as operações avaliadas foi de 518 ms, inferior ao limite de 3 s. O resultado cobre a combinação de consultas utilizada no ensaio."
+    },
+    {
+      "id": "RNF04",
+      "result": "Passou",
+      "explanation": "Visualização cartográfica. Em 30 percursos reais, o intervalo entre a disponibilização dos resultados e a apresentação da geometria e dos mosaicos cartográficos teve um percentil 95 de 81,4 ms. O valor ficou abaixo do limite de 3 s, com a cartografia disponível nas condições do ensaio."
+    },
+    {
+      "id": "RNF05",
+      "result": "Passou",
+      "explanation": "Emissão e envio de bilhetes. Nas 30 compras sintéticas executadas em contentores isolados na VM, a emissão e o envio apresentaram um percentil 95 de 3,94 s e um máximo de 5,82 s, abaixo do limite de 15 s. Kafka, SMTP e TLS eram reais; a confirmação do percurso pelo P1 foi simulada."
+    },
+    {
+      "id": "RNF06",
+      "result": "Passou",
+      "explanation": "Confirmação do pedido de bilhete. Após a aprovação do pagamento simulado, o maior tempo de confirmação observado nas 30 compras isoladas foi de 22,11 ms. O resultado ficou abaixo do limite de 4 s e distingue a confirmação do pedido da posterior emissão e entrega do bilhete."
+    },
+    {
+      "id": "RNF07",
+      "result": "Passou",
+      "explanation": "Importação e validação. A equipa registou uma execução de raiz das oito fontes com duração de 17 min e 42 s, inferior ao limite de 30 min. O resultado refere-se à importação e validação observadas; a decisão humana de aprovação e a construção e ativação do MOTIS são etapas distintas."
+    },
+    {
+      "id": "RNF08",
+      "result": "Passou",
+      "explanation": "Utilização simultânea. O ensaio HTTP com 100 utilizadores executou 8 760 pedidos, sem erros nem cancelamentos, com um percentil 95 global de 110 ms. A API de mobilidade tinha três réplicas previamente disponíveis. Foram avaliadas pesquisas e consultas; o ensaio não representa 100 browsers nem 100 compras simultâneas."
+    },
+    {
+      "id": "RNF09",
+      "result": "Passou",
+      "explanation": "Escalabilidade da carga. Foi adotada uma referência planeada de 30 utilizadores simultâneos. O triplo corresponde a 90 utilizadores, volume abrangido pelo ensaio de 100 utilizadores sem erros. A conclusão aplica-se à mesma combinação de operações e a uma referência de utilização planeada, não a uma média de produção medida."
+    },
+    {
+      "id": "RNF10",
+      "result": "Passou",
+      "explanation": "Sobrecarga controlada. Foram executadas 20 recusas HTTPS controladas na VM. A resposta mais demorada foi de 31,32 ms, abaixo do limite de 1 s, e incluiu a indicação Retry-After. O ensaio verificou a resposta de sobrecarga antes do processamento normal do pedido."
+    },
+    {
+      "id": "RNF11",
+      "result": "Pendente",
+      "explanation": "Disponibilidade mensal. O requisito exige disponibilidade de, pelo menos, 99% ao longo de um mês. Ainda não decorreu uma janela mensal completa. Segundo o acompanhamento da equipa, não foram registadas ocorrências de indisponibilidade até à elaboração deste documento; a confirmação mensal permanece pendente."
+    },
+    {
+      "id": "RNF12",
+      "result": "Passou",
+      "explanation": "Isolamento de falhas externas. Foram simuladas indisponibilidades do fornecedor de dados e do P1 em ambientes isolados. Os cenários verificaram a preservação dos dados anteriormente disponíveis e dos bilhetes já emitidos, permitindo manter as operações independentes da integração que se encontrava indisponível."
+    },
+    {
+      "id": "RNF13",
+      "result": "Passou",
+      "explanation": "Tentativas de recuperação. Foi verificada uma tentativa inicial seguida de três novas tentativas de aquisição. Perante uma resposta HTTP 503 persistente, o processamento terminou com uma falha registada para consulta pelo Gestor. Os intervalos de espera são configuráveis e as falhas foram provocadas em fornecedores de teste."
+    },
+    {
+      "id": "RNF14",
+      "result": "Passou",
+      "explanation": "Recuperação do serviço. A JVM da API de mobilidade foi terminada à força e reiniciada na VM, mantendo a base de dados e a configuração. A consulta P2 voltou a responder corretamente em 7,11 s, abaixo do limite de 60 min. O ensaio mediu a recuperação da aplicação, sem reconstrução do cluster."
+    },
+    {
+      "id": "RNF15",
+      "result": "Passou",
+      "explanation": "Integridade das atualizações. Os testes de falha e de conflito verificaram que uma atualização malsucedida preserva a publicação válida anterior. Os verificadores não alteraram a publicação principal. O resultado sustenta a separação entre a preparação de um candidato e a sua disponibilização aos passageiros."
+    },
+    {
+      "id": "RNF16",
+      "result": "Passou",
+      "explanation": "Integridade da bilhética. Os testes de idempotência, reconciliação de pagamentos e reenvio de emails foram aprovados. As consultas de integridade à instalação não identificaram duplicados nem bilhetes associados a pagamentos não aprovados. A avaliação abrange a consistência dos estados no fluxo de pagamento simulado."
+    },
+    {
+      "id": "RNF17",
+      "result": "Passou",
+      "explanation": "Cópias de segurança recuperáveis. A criação da cópia de segurança e o restauro SQL foram concluídos com sucesso. A verificação confirmou a recuperação de 4 contas, 7 compras e 7 bilhetes, bem como a integridade dos arquivos. O resultado demonstra a recuperação dos dados incluídos na amostra ensaiada."
+    },
+    {
+      "id": "RNF18",
+      "result": "Passou",
+      "explanation": "Atualidade dos dados programados. Foi observada uma publicação concluída em 421,7 s após o pedido autorizado, dentro do prazo de 24 h adotado para o processamento. A medição começa no pedido do Gestor e exclui a espera pela decisão humana; não mede o tempo desde a disponibilização dos dados pelo operador."
+    },
+    {
+      "id": "RNF19",
+      "result": "Passou",
+      "explanation": "Atualidade dos avisos disponíveis. Foi observado um snapshot válido da TUB e foram testados os mecanismos de validade e expiração. A avaliação utiliza a informação GTFS Realtime efetivamente disponibilizada por essa fonte. A ausência de avisos não é apresentada como prova de pontualidade nem substituída por informação inventada."
+    },
+    {
+      "id": "RNF20",
+      "result": "Passou",
+      "explanation": "Transparência dos dados. Os testes verificaram a distinção entre informação programada, informação em tempo real, estimativas, valores desconhecidos e dados expirados. Esta separação permite interpretar a informação apresentada de acordo com a sua origem e atualidade, sem tratar a falta de dados como uma confirmação do serviço."
+    },
+    {
+      "id": "RNF21",
+      "result": "Passou",
+      "explanation": "Integração de operadores. Foram aprovados os testes de identidades e proveniência, sem colisões nos cenários avaliados. Foi também observada uma publicação com oito fontes. A associação dos registos à respetiva origem permite integrar os operadores e preservar a rastreabilidade dos dados apresentados."
+    },
+    {
+      "id": "RNF22",
+      "result": "Passou",
+      "explanation": "Comunicações cifradas. A verificação do HTTPS público e das ligações internas confirmou a negociação TLS e a validação de certificados e identidades. Foram abrangidos a origem, as APIs, MySQL, Kafka, SMTP, Mailpit e o acesso ao MOTIS através do respetivo proxy TLS. A avaliação corresponde aos percursos de rede ensaiados."
+    },
+    {
+      "id": "RNF23",
+      "result": "Passou",
+      "explanation": "Proteção de dados pessoais. Os testes verificaram o registo do consentimento e o processamento coordenado da eliminação ou anonimização dos dados de conta. O resultado confirma os mecanismos técnicos exercitados. A apreciação jurídica global e a avaliação da clareza da informação de privacidade não são demonstradas por estes testes."
+    },
+    {
+      "id": "RNF24",
+      "result": "Passou",
+      "explanation": "Novas fontes e municípios. Foram verificados o âmbito municipal configurável, o tratamento geográfico com CAOP, o corte regional da CP e a consulta de municípios pelo P2. A extensibilidade avaliada aplica-se a fontes e formatos já suportados; um novo formato pode exigir um adaptador específico."
+    },
+    {
+      "id": "RNF25",
+      "result": "Passou",
+      "explanation": "Continuidade durante as atualizações. Os testes de publicação preservaram a versão anterior enquanto o candidato era preparado. Na VM, 50 consultas efetuadas entre snapshots SQL preparados não apresentaram incoerências. O ensaio verificou a consistência das leituras no cenário executado e a manutenção de uma versão válida."
+    },
+    {
+      "id": "RNF26",
+      "result": "Passou",
+      "explanation": "Testabilidade das falhas. Foram verificados cenários HTTP 503 e a simulação administrativa de indisponibilidade com fornecedores sintéticos. Os ensaios permitem reproduzir a falha e consultar o respetivo registo, sem provocar erros nos operadores reais nem alterar os seus endereços de aquisição."
+    },
+    {
+      "id": "RNF27",
+      "result": "Passou",
+      "explanation": "Aprendizagem da aplicação. A equipa realizou uma avaliação com três pessoas, que conseguiram utilizar a aplicação com sucesso. Esta observação sustenta a classificação de aprendizagem no grupo avaliado. O registo é qualitativo e não inclui tempos de execução, contagens de tentativas ou uma classificação individual das dificuldades."
+    },
+    {
+      "id": "RNF28",
+      "result": "Passou",
+      "explanation": "Clareza das mensagens. Os testes verificaram o tratamento dos erros e a distinção entre entradas inválidas e indisponibilidades técnicas. O resultado aprova os cenários de mensagens exercitados. A avaliação com três pessoas foi favorável à utilização geral, sem recolha de uma classificação específica da clareza de cada mensagem."
+    },
+    {
+      "id": "RNF29",
+      "result": "Passou",
+      "explanation": "Eficiência de utilização. A criação, consulta e reutilização de favoritos foram verificadas funcionalmente, permitindo recuperar locais e viagens guardados. O resultado confirma o mecanismo de acesso repetido. Não foi registada uma medição comparativa de passos, cliques ou tempo poupado durante uma tarefa."
+    },
+    {
+      "id": "RNF30",
+      "result": "Passou",
+      "explanation": "Prevenção de erros. Os cenários executados confirmaram a recusa de datas passadas e de entradas inválidas no frontend e no backend. A verificação em ambas as camadas impede que a regra dependa apenas dos controlos do browser e permite orientar a correção dos dados introduzidos."
+    },
+    {
+      "id": "RNF31",
+      "result": "Passou",
+      "explanation": "Legibilidade da interface. A interface foi inspecionada em capturas com larguras de 1 280 e 390 píxeis, nos temas claro e escuro. A aprovação refere-se às condições visuais avaliadas. Não foi registado um ensaio específico de leitura no exterior ou sob diferentes níveis de iluminação."
+    },
+    {
+      "id": "RNF32",
+      "result": "Passou",
+      "explanation": "Coerência da informação. Os testes abrangeram calendários, viagens, paragens, representação cartográfica e consistência dos snapshots SQL. O resultado sustenta a coerência nos cenários automatizados e nas verificações cartográficas executadas. A evidência apresentada não inclui uma amostra manual documentada de linha, partida e horas de passagem."
+    },
+    {
+      "id": "RNF33",
+      "result": "Passou",
+      "explanation": "Previsibilidade dos resultados. Foram comparadas semanticamente pesquisas repetidas, verificando a consistência dos resultados para o contexto avaliado. As alterações justificadas pelo tempo real devem ser interpretadas segundo a observação dinâmica disponível, distinguindo-as de diferenças nos dados programados ou na versão publicada."
+    },
+    {
+      "id": "RNF34",
+      "result": "Passou",
+      "explanation": "Manutenibilidade. Os testes ArchUnit foram aprovados, verificando a separação modular entre as quatro aplicações e a ausência das dependências circulares abrangidas pelas regras. O resultado apoia a organização do código e o controlo das dependências, sem constituir uma medição do esforço futuro de manutenção."
+    },
+    {
+      "id": "RNF35",
+      "result": "Passou",
+      "explanation": "Compatibilidade móvel. A interface foi verificada em Chromium, incluindo uma largura equivalente a um ecrã móvel. A aprovação refere-se à adaptação e aos fluxos exercitados nesse ambiente. Não foram identificados ensaios em equipamentos físicos Android com Chrome ou iPhone com Safari, cuja compatibilidade não é certificada por esta medição."
+    }
+  ]
+}

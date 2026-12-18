@@ -1,0 +1,11 @@
+{
+  "result" : "PASS",
+  "sameProposalContent" : true,
+  "invalidMessageRejectedInBoth" : true,
+  "auditGateVerified" : true,
+  "publishedDataModified" : false,
+  "externalProvidersContacted" : false,
+  "topologies" : 2,
+  "unchangedProductionFilters" : [ "F1", "F2", "F3", "F4", "F5" ],
+  "realServices" : [ "Camel", "Kafka", "MySQL", "HTTP fixture" ]
+}

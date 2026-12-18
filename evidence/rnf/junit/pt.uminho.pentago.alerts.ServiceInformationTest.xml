@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="pt.uminho.pentago.alerts.ServiceInformationTest" time="1.404" tests="2" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="absentOrExpiredSnapshotsNeverClaimANormalNetwork" classname="pt.uminho.pentago.alerts.ServiceInformationTest" time="1.313">
+    </testcase>
+  <testcase name="ranksSuppressionBeforeDelayAndOnlyMarksExplicitUnavailability" classname="pt.uminho.pentago.alerts.ServiceInformationTest" time="0.063"/>
+</testsuite>

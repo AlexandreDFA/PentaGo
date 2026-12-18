@@ -1,0 +1,357 @@
+2026-12-17T16:58:23Z
+NAME                REFERENCE                      TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 4%/60%   1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 5%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     17m          310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       17m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       20m          420Mi
+kafka-0                                                       kafka           47m          530Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    6m           809Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    15m          624Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    13m          623Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           1m           508Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   1m           3Mi
+mysql-0                                                       mysql           21m          5017Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   8m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       6.5Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T16:58:39Z
+NAME                REFERENCE                      TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 4%/60%   1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 4%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     6m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       18m          349Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       18m          420Mi
+kafka-0                                                       kafka           47m          530Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    8m           809Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    15m          624Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    152m         646Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           1m           508Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   1m           3Mi
+mysql-0                                                       mysql           24m          5017Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   11m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        20Gi
+Swap:             0B          0B          0B
+2026-12-17T16:58:54Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 23%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     6m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       20m          349Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       17m          419Mi
+kafka-0                                                       kafka           46m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    8m           809Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    152m         640Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    232m         661Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           3m           505Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   1m           3Mi
+mysql-0                                                       mysql           106m         5030Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   7m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        20Gi
+Swap:             0B          0B          0B
+2026-12-17T16:59:09Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 52%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     10m          310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       18m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       28m          420Mi
+kafka-0                                                       kafka           48m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    20m          813Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    165m         652Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    234m         665Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           14m          505Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   2m           3Mi
+mysql-0                                                       mysql           106m         5030Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   8m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        20Gi
+Swap:             0B          0B          0B
+2026-12-17T16:59:25Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 5%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 55%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     12m          310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       17m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       18m          420Mi
+kafka-0                                                       kafka           50m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    48m          813Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    415m         658Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    318m         667Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           51m          495Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   3m           3Mi
+mysql-0                                                       mysql           285m         5031Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   24m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T16:59:40Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 104%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     9m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       22m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       17m          419Mi
+kafka-0                                                       kafka           46m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    78m          813Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    290m         664Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    229m         671Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           4m           504Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   2m           3Mi
+mysql-0                                                       mysql           537m         5035Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   9m           290Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T16:59:55Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 79%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     10m          310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       18m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       25m          419Mi
+kafka-0                                                       kafka           49m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    128m         813Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    379m         672Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    368m         682Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           142m         524Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   6m           3Mi
+mysql-0                                                       mysql           509m         5036Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   8m           290Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:00:11Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 5%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 160%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     9m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       18m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       25m          419Mi
+kafka-0                                                       kafka           54m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    231m         814Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    379m         672Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    592m         693Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           229m         516Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   8m           3Mi
+mysql-0                                                       mysql           1620m        5040Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   15m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:00:26Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 170%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     6m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       23m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       17m          419Mi
+kafka-0                                                       kafka           51m          528Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         2m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    240m         814Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    443m         688Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    592m         693Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           283m         529Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   12m          3Mi
+mysql-0                                                       mysql           986m         5041Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   8m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:00:41Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 152%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     10m          310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       19m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       16m          419Mi
+kafka-0                                                       kafka           51m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    270m         815Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    462m         805Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    409m         731Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           240m         518Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   11m          3Mi
+mysql-0                                                       mysql           1199m        5042Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   8m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:00:56Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 4%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 111%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     10m          310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       16m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       20m          419Mi
+kafka-0                                                       kafka           50m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    193m         814Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    319m         815Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    325m         813Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           238m         500Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   11m          3Mi
+mysql-0                                                       mysql           1102m        5045Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   9m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:01:11Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 4%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 107%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     7m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       23m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       24m          420Mi
+kafka-0                                                       kafka           50m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    191m         814Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    281m         815Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    332m         814Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           240m         503Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   10m          3Mi
+mysql-0                                                       mysql           1156m        5044Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   11m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:01:27Z
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%     1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 104%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     7m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       24m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       18m          419Mi
+kafka-0                                                       kafka           56m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    189m         815Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    270m         815Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    323m         814Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           237m         513Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   12m          4Mi
+mysql-0                                                       mysql           1142m        5045Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   14m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:01:42Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 4%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 93%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     6m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       16m          349Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       20m          420Mi
+kafka-0                                                       kafka           75m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    189m         815Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    270m         815Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    240m         815Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           253m         515Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   11m          3Mi
+mysql-0                                                       mysql           1182m        5045Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   12m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:01:57Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 86%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     6m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       23m          349Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       19m          419Mi
+kafka-0                                                       kafka           47m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    200m         815Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    241m         817Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    208m         816Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           240m         519Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   11m          3Mi
+mysql-0                                                       mysql           1097m        5045Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   9m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:02:12Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 78%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     6m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       24m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       18m          419Mi
+kafka-0                                                       kafka           49m          530Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    200m         815Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    194m         818Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    195m         816Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           254m         516Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   12m          3Mi
+mysql-0                                                       mysql           1148m        5046Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   8m           291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B
+2026-12-17T17:02:28Z
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+ingestion-workers   Deployment/ingestion-workers   cpu: 3%/60%    1         2         1          46h
+mobility-api        Deployment/mobility-api        cpu: 83%/70%   3         3         3          46h
+POD                                                           NAME            CPU(cores)   MEMORY(bytes)
+account-api-7ff8b86857-tc6lt                                  account-api     9m           310Mi
+frontend-54cd69f964-wsw74                                     frontend        1m           10Mi
+ingestion-588db47975-njv5w                                    ingestion       16m          348Mi
+ingestion-workers-6f96b59954-59lbn                            ingestion       19m          419Mi
+kafka-0                                                       kafka           49m          529Mi
+mailpit-867dbc464f-b6xzg                                      mailpit         1m           8Mi
+mobility-api-6566568ff5-tq95f                                 mobility-api    183m         815Mi
+mobility-api-6566568ff5-trkdp                                 mobility-api    225m         818Mi
+mobility-api-6566568ff5-vxkgx                                 mobility-api    218m         817Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   motis           254m         516Mi
+motis-ea271b94-d197-458e-a8e8-c5d170438bf0-7489c859dc-jldd4   transport-tls   11m          3Mi
+mysql-0                                                       mysql           1143m        5046Mi
+ticketing-api-75584554c7-tt78v                                ticketing-api   14m          291Mi
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi        14Gi       3.3Mi       6.1Gi        19Gi
+Swap:             0B          0B          0B

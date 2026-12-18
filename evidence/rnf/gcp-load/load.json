@@ -1,0 +1,424 @@
+{
+  "startedAt": "2026-12-17T16:58:24.151Z",
+  "origin": "https://pentago.app",
+  "users": 100,
+  "holdSeconds": 180,
+  "scope": "Anonymous HTTP virtual users, public read-only APIs; not rendered browsers or authenticated purchases.",
+  "stages": [
+    {
+      "engine": {
+        "samples": 5,
+        "p95Ms": 228.168
+      },
+      "users": 5,
+      "seconds": 22,
+      "requests": 45,
+      "errors": 0,
+      "cancelled": 0,
+      "p50Ms": 81,
+      "p95Ms": 460,
+      "p99Ms": 517,
+      "endpoints": {
+        "catalogue": {
+          "requests": 10,
+          "errors": 0,
+          "maxMs": 517,
+          "statuses": {
+            "200": 10
+          },
+          "p95Ms": 517,
+          "p99Ms": 517,
+          "meanMs": 328
+        },
+        "variants": {
+          "requests": 9,
+          "errors": 0,
+          "maxMs": 138,
+          "statuses": {
+            "200": 9
+          },
+          "p95Ms": 138,
+          "p99Ms": 138,
+          "meanMs": 81
+        },
+        "pattern": {
+          "requests": 6,
+          "errors": 0,
+          "maxMs": 82,
+          "statuses": {
+            "200": 6
+          },
+          "p95Ms": 82,
+          "p99Ms": 82,
+          "meanMs": 45
+        },
+        "timetable": {
+          "requests": 5,
+          "errors": 0,
+          "maxMs": 142,
+          "statuses": {
+            "200": 5
+          },
+          "p95Ms": 142,
+          "p99Ms": 142,
+          "meanMs": 101
+        },
+        "positions-cache": {
+          "requests": 5,
+          "errors": 0,
+          "maxMs": 55,
+          "statuses": {
+            "200": 5
+          },
+          "p95Ms": 55,
+          "p99Ms": 55,
+          "meanMs": 35
+        },
+        "stop": {
+          "requests": 5,
+          "errors": 0,
+          "maxMs": 70,
+          "statuses": {
+            "200": 5
+          },
+          "p95Ms": 70,
+          "p99Ms": 70,
+          "meanMs": 54
+        },
+        "journey-planning": {
+          "requests": 5,
+          "errors": 0,
+          "maxMs": 342,
+          "statuses": {
+            "200": 5
+          },
+          "p95Ms": 342,
+          "p99Ms": 342,
+          "meanMs": 201
+        }
+      }
+    },
+    {
+      "engine": {
+        "samples": 25,
+        "p95Ms": 55.318
+      },
+      "users": 25,
+      "seconds": 22,
+      "requests": 242,
+      "errors": 0,
+      "cancelled": 0,
+      "p50Ms": 49,
+      "p95Ms": 111,
+      "p99Ms": 482,
+      "endpoints": {
+        "catalogue": {
+          "requests": 50,
+          "errors": 0,
+          "maxMs": 484,
+          "statuses": {
+            "200": 50
+          },
+          "p95Ms": 482,
+          "p99Ms": 484,
+          "meanMs": 104
+        },
+        "variants": {
+          "requests": 48,
+          "errors": 0,
+          "maxMs": 93,
+          "statuses": {
+            "200": 48
+          },
+          "p95Ms": 89,
+          "p99Ms": 93,
+          "meanMs": 64
+        },
+        "pattern": {
+          "requests": 39,
+          "errors": 0,
+          "maxMs": 104,
+          "statuses": {
+            "200": 39
+          },
+          "p95Ms": 86,
+          "p99Ms": 104,
+          "meanMs": 35
+        },
+        "timetable": {
+          "requests": 30,
+          "errors": 0,
+          "maxMs": 122,
+          "statuses": {
+            "200": 30
+          },
+          "p95Ms": 113,
+          "p99Ms": 122,
+          "meanMs": 83
+        },
+        "positions-cache": {
+          "requests": 25,
+          "errors": 0,
+          "maxMs": 53,
+          "statuses": {
+            "200": 25
+          },
+          "p95Ms": 39,
+          "p99Ms": 53,
+          "meanMs": 28
+        },
+        "stop": {
+          "requests": 25,
+          "errors": 0,
+          "maxMs": 91,
+          "statuses": {
+            "200": 25
+          },
+          "p95Ms": 74,
+          "p99Ms": 91,
+          "meanMs": 52
+        },
+        "journey-planning": {
+          "requests": 25,
+          "errors": 0,
+          "maxMs": 121,
+          "statuses": {
+            "200": 25
+          },
+          "p95Ms": 111,
+          "p99Ms": 121,
+          "meanMs": 92
+        }
+      }
+    },
+    {
+      "engine": {
+        "samples": 50,
+        "p95Ms": 57.38
+      },
+      "users": 50,
+      "seconds": 23,
+      "requests": 487,
+      "errors": 0,
+      "cancelled": 0,
+      "p50Ms": 47,
+      "p95Ms": 119,
+      "p99Ms": 494,
+      "endpoints": {
+        "catalogue": {
+          "requests": 100,
+          "errors": 0,
+          "maxMs": 534,
+          "statuses": {
+            "200": 100
+          },
+          "p95Ms": 491,
+          "p99Ms": 530,
+          "meanMs": 96
+        },
+        "variants": {
+          "requests": 100,
+          "errors": 0,
+          "maxMs": 110,
+          "statuses": {
+            "200": 100
+          },
+          "p95Ms": 84,
+          "p99Ms": 98,
+          "meanMs": 62
+        },
+        "pattern": {
+          "requests": 80,
+          "errors": 0,
+          "maxMs": 56,
+          "statuses": {
+            "200": 80
+          },
+          "p95Ms": 40,
+          "p99Ms": 56,
+          "meanMs": 30
+        },
+        "timetable": {
+          "requests": 57,
+          "errors": 0,
+          "maxMs": 320,
+          "statuses": {
+            "200": 57
+          },
+          "p95Ms": 122,
+          "p99Ms": 320,
+          "meanMs": 85
+        },
+        "positions-cache": {
+          "requests": 50,
+          "errors": 0,
+          "maxMs": 46,
+          "statuses": {
+            "200": 50
+          },
+          "p95Ms": 40,
+          "p99Ms": 46,
+          "meanMs": 26
+        },
+        "stop": {
+          "requests": 50,
+          "errors": 0,
+          "maxMs": 89,
+          "statuses": {
+            "200": 50
+          },
+          "p95Ms": 67,
+          "p99Ms": 89,
+          "meanMs": 50
+        },
+        "journey-planning": {
+          "requests": 50,
+          "errors": 0,
+          "maxMs": 138,
+          "statuses": {
+            "200": 50
+          },
+          "p95Ms": 119,
+          "p99Ms": 138,
+          "meanMs": 91
+        }
+      }
+    },
+    {
+      "engine": {
+        "samples": 1206,
+        "p95Ms": 62.919
+      },
+      "users": 100,
+      "seconds": 183,
+      "requests": 8760,
+      "errors": 0,
+      "cancelled": 0,
+      "p50Ms": 47,
+      "p95Ms": 110,
+      "p99Ms": 497,
+      "endpoints": {
+        "catalogue": {
+          "requests": 1294,
+          "errors": 0,
+          "maxMs": 1204,
+          "statuses": {
+            "200": 1294
+          },
+          "p95Ms": 518,
+          "p99Ms": 686,
+          "meanMs": 81
+        },
+        "variants": {
+          "requests": 1280,
+          "errors": 0,
+          "maxMs": 183,
+          "statuses": {
+            "200": 1280
+          },
+          "p95Ms": 87,
+          "p99Ms": 122,
+          "meanMs": 61
+        },
+        "pattern": {
+          "requests": 1267,
+          "errors": 0,
+          "maxMs": 530,
+          "statuses": {
+            "200": 1267
+          },
+          "p95Ms": 41,
+          "p99Ms": 63,
+          "meanMs": 30
+        },
+        "timetable": {
+          "requests": 1254,
+          "errors": 0,
+          "maxMs": 590,
+          "statuses": {
+            "200": 1254
+          },
+          "p95Ms": 122,
+          "p99Ms": 246,
+          "meanMs": 83
+        },
+        "positions-cache": {
+          "requests": 1236,
+          "errors": 0,
+          "maxMs": 237,
+          "statuses": {
+            "200": 1236
+          },
+          "p95Ms": 39,
+          "p99Ms": 88,
+          "meanMs": 25
+        },
+        "stop": {
+          "requests": 1223,
+          "errors": 0,
+          "maxMs": 259,
+          "statuses": {
+            "200": 1223
+          },
+          "p95Ms": 82,
+          "p99Ms": 134,
+          "meanMs": 54
+        },
+        "journey-planning": {
+          "requests": 1206,
+          "errors": 0,
+          "maxMs": 350,
+          "statuses": {
+            "200": 1206
+          },
+          "p95Ms": 126,
+          "p99Ms": 207,
+          "meanMs": 89
+        }
+      }
+    }
+  ],
+  "stopReason": null,
+  "dataset": "2f24816a-e128-3a2b-a05e-7cb999c37b80",
+  "fixtures": [
+    {
+      "line": "5e5fb7c8-e0c1-3213-b1bf-ae5a99ffbedd",
+      "source": "gmr",
+      "trip": "5771-49",
+      "stops": 68
+    },
+    {
+      "line": "2bd70607-aaac-31f6-a3c1-f67d0abdeba9",
+      "source": "fml",
+      "trip": "11248-155",
+      "stops": 24
+    },
+    {
+      "line": "8f9d8bf4-cf72-34cc-a806-995cef7b703e",
+      "source": "fml",
+      "trip": "11306-157",
+      "stops": 24
+    },
+    {
+      "line": "e0cb0837-39ea-38e0-b582-27d1a8b6d3d6",
+      "source": "tub",
+      "trip": "19_101",
+      "stops": 25
+    },
+    {
+      "line": "b153f583-1387-3a25-acf7-51352a6f91a8",
+      "source": "fml",
+      "trip": "12765-251",
+      "stops": 40
+    },
+    {
+      "line": "60f923c8-8615-34f3-b3ef-ca4bac18cb9f",
+      "source": "fml",
+      "trip": "12959-257",
+      "stops": 36
+    }
+  ],
+  "finishedAt": "2026-12-17T17:02:36.206Z",
+  "errorSamples": [],
+  "reachedRequestedUsers": true
+}

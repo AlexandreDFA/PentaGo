@@ -137,3 +137,17 @@ documentos académicos, histórico Git, segredos ou dados da instalação do aut
 `SOURCE_REVISION` identifica a origem do código e `SHA256SUMS` permite verificar
 os ficheiros recebidos. Os auxiliares que dependem do histórico Git destinam-se
 ao checkout de desenvolvimento; não são necessários à instalação por ZIP.
+
+## Evidências de validação
+
+As medições, resultados dos testes e provas de recombinação estão organizados em
+[evidence/README.md](evidence/README.md), com um índice por requisito e checksums.
+
+- [Requisitos não funcionais](evidence/rnf/README.md).
+- [Validação da entrega](evidence/final-validation/README.md).
+- [Recombinação do pipeline P7](evidence/pipeline-recombination/README.md).
+
+O teste de recombinação foi acrescentado a `tests/foundation/`; não altera os
+filtros nem o funcionamento da aplicação. `SOURCE_REVISION` continua a identificar
+a fonte da aplicação da entrega original. As revisões e condições das rondas de
+teste estão identificadas nos respetivos diretórios de evidência.

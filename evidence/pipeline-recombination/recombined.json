@@ -1,0 +1,19 @@
+{
+  "topology" : "F4 -> aptos -> Auditoria -> aptos-auditados -> F5",
+  "proposal" : {
+    "resumo" : {
+      "inserir" : 8,
+      "eliminar" : 0,
+      "modificar" : 0
+    },
+    "estado" : "pendente_confirmacao",
+    "total_registos" : 8
+  },
+  "proposalCount" : 1,
+  "f4VerdictSha256" : "9818b61dd715947229488879b9974cea454e91b0e1c8ee1279efd73c3cef0eab",
+  "auditedPayloadSha256" : "9818b61dd715947229488879b9974cea454e91b0e1c8ee1279efd73c3cef0eab",
+  "auditMessages" : 2,
+  "auditGateVerified" : true,
+  "invalidContractRejected" : true,
+  "durationSeconds" : 20.052
+}

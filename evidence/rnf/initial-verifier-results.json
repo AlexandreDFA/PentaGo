@@ -1,0 +1,798 @@
+{
+  "schema": 1,
+  "junit": [
+    {
+      "file": "junit/apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest.xml",
+      "name": "pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.963
+    },
+    {
+      "file": "junit/apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest.xml",
+      "name": "pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.046
+    },
+    {
+      "file": "junit/apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.RealtimePollPolicyTest.xml",
+      "name": "pt.uminho.pentago.app.ingestion.RealtimePollPolicyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.007
+    },
+    {
+      "file": "junit/apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.RealtimeSourcesTest.xml",
+      "name": "pt.uminho.pentago.app.ingestion.RealtimeSourcesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.189
+    },
+    {
+      "file": "junit/apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.TransportSecurityTest.xml",
+      "name": "pt.uminho.pentago.app.ingestion.TransportSecurityTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.012
+    },
+    {
+      "file": "junit/apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.ConnectionsErrorsTest.xml",
+      "name": "pt.uminho.pentago.app.mobility.ConnectionsErrorsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.028
+    },
+    {
+      "file": "junit/apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.MobilityAdmissionTest.xml",
+      "name": "pt.uminho.pentago.app.mobility.MobilityAdmissionTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.269
+    },
+    {
+      "file": "junit/apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest.xml",
+      "name": "pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.411
+    },
+    {
+      "file": "junit/modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.JourneyQualityTest.xml",
+      "name": "pt.uminho.pentago.planning.JourneyQualityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.004
+    },
+    {
+      "file": "junit/modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.MotisTripIdTest.xml",
+      "name": "pt.uminho.pentago.planning.MotisTripIdTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.188
+    },
+    {
+      "file": "junit/modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.PlanningServiceTest.xml",
+      "name": "pt.uminho.pentago.planning.PlanningServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.681
+    },
+    {
+      "file": "junit/modules_p4-favorites_target_surefire-reports_TEST-pt.uminho.pentago.favorites.FavoriteRejectionTest.xml",
+      "name": "pt.uminho.pentago.favorites.FavoriteRejectionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.283
+    },
+    {
+      "file": "junit/modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.ServiceInformationTest.xml",
+      "name": "pt.uminho.pentago.alerts.ServiceInformationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.404
+    },
+    {
+      "file": "junit/modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.StopPredictionsTest.xml",
+      "name": "pt.uminho.pentago.alerts.StopPredictionsTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.069
+    },
+    {
+      "file": "junit/modules_p6-accounts_target_surefire-reports_TEST-pt.uminho.pentago.accounts.AccountErasureTest.xml",
+      "name": "pt.uminho.pentago.accounts.AccountErasureTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.024
+    },
+    {
+      "file": "junit/modules_p7-ingestion_target_surefire-reports_TEST-pt.uminho.pentago.ingestion.preparation.ConfigurableScopeTest.xml",
+      "name": "pt.uminho.pentago.ingestion.preparation.ConfigurableScopeTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.027
+    },
+    {
+      "file": "junit/modules_p7-ingestion_target_surefire-reports_TEST-pt.uminho.pentago.ingestion.preparation.MunicipalBoundariesTest.xml",
+      "name": "pt.uminho.pentago.ingestion.preparation.MunicipalBoundariesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.417
+    },
+    {
+      "file": "junit/modules_p7-ingestion_target_surefire-reports_TEST-pt.uminho.pentago.ingestion.preparation.RegionalRailFilterTest.xml",
+      "name": "pt.uminho.pentago.ingestion.preparation.RegionalRailFilterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.021
+    },
+    {
+      "file": "junit/modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.FareCompositionTest.xml",
+      "name": "pt.uminho.pentago.ticketing.FareCompositionTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.026
+    },
+    {
+      "file": "junit/modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.JourneyConfirmationTest.xml",
+      "name": "pt.uminho.pentago.ticketing.JourneyConfirmationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.188
+    },
+    {
+      "file": "junit/modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.TicketDeliveryTest.xml",
+      "name": "pt.uminho.pentago.ticketing.TicketDeliveryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.908
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.AccountsFavoritesIT.xml",
+      "name": "pt.uminho.pentago.foundation.AccountsFavoritesIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 12.773
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.EncryptedTransportIT.xml",
+      "name": "pt.uminho.pentago.foundation.EncryptedTransportIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 27.082
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.MailRecoveryIT.xml",
+      "name": "pt.uminho.pentago.foundation.MailRecoveryIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.495
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.MotisTlsProxyIT.xml",
+      "name": "pt.uminho.pentago.foundation.MotisTlsProxyIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 4.627
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.NetworkQueriesIT.xml",
+      "name": "pt.uminho.pentago.foundation.NetworkQueriesIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 28.104
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PendingPaymentIT.xml",
+      "name": "pt.uminho.pentago.foundation.PendingPaymentIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 13.338
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PublicationBatchesIT.xml",
+      "name": "pt.uminho.pentago.foundation.PublicationBatchesIT",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 29.471
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.RnfObservationsIT.xml",
+      "name": "pt.uminho.pentago.foundation.RnfObservationsIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 14.15
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SpringTlsIT.xml",
+      "name": "pt.uminho.pentago.foundation.SpringTlsIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 10.072
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SupplierFailureIT.xml",
+      "name": "pt.uminho.pentago.foundation.SupplierFailureIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 36.747
+    },
+    {
+      "file": "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml",
+      "name": "pt.uminho.pentago.foundation.TicketingFlowIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 22.006
+    },
+    {
+      "file": "junit/tests_foundation_target_surefire-reports_TEST-pt.uminho.pentago.foundation.ArchitectureTest.xml",
+      "name": "pt.uminho.pentago.foundation.ArchitectureTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.055
+    }
+  ],
+  "deployedImages": [
+    {
+      "application": "account-api",
+      "image": "pentago/account-api:functional-3eaf53ef-20261217T133736"
+    },
+    {
+      "application": "frontend",
+      "image": "pentago/frontend:functional-3eaf53ef-20261217T133736"
+    },
+    {
+      "application": "ingestion",
+      "image": "pentago/ingestion:functional-3eaf53ef-20261217T133736"
+    },
+    {
+      "application": "ingestion-workers",
+      "image": "pentago/ingestion:functional-3eaf53ef-20261217T133736"
+    },
+    {
+      "application": "mobility-api",
+      "image": "pentago/mobility-api:functional-3eaf53ef-20261217T133736"
+    },
+    {
+      "application": "ticketing-api",
+      "image": "pentago/ticketing-api:functional-3eaf53ef-20261217T133736"
+    }
+  ],
+  "generatedAt": "2026-12-17T17:14:09.707Z",
+  "revision": "95fc1ffdfecd3255ea714cd264d459bb77d6a11e",
+  "sourceDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceManifestSha256": "35b7e69cb0f5dac5e3dae4bc06dd4436ba92328d48853885fb2b4222952d7056",
+  "origin": "https://pentago.app",
+  "dataset": "2f24816a-e128-3a2b-a05e-7cb999c37b80",
+  "scope": "Verificações limitadas e provas recolhidas nesta execução. Testes isolados não são ações sobre dados de produção. VERIFICADO aplica-se ao cenário descrito, nunca certificação universal.",
+  "checks": [
+    {
+      "name": "sql-observations",
+      "status": "PASS",
+      "evidence": "sql-observations.log",
+      "observedAt": "2026-12-17T16:54:18Z"
+    },
+    {
+      "name": "transport-tls",
+      "status": "PASS",
+      "evidence": "transport-tls.log",
+      "observedAt": "2026-12-17T16:54:21Z"
+    },
+    {
+      "name": "certificates",
+      "status": "PASS",
+      "evidence": "certificates.log",
+      "observedAt": "2026-12-17T16:54:22Z"
+    },
+    {
+      "name": "java-tests",
+      "status": "PASS",
+      "evidence": "java-tests.log",
+      "observedAt": "2026-12-17T16:58:21Z"
+    },
+    {
+      "name": "frontend-tests",
+      "status": "PASS",
+      "evidence": "frontend-tests.log",
+      "observedAt": "2026-12-17T16:58:23Z"
+    },
+    {
+      "name": "load-100",
+      "status": "PASS",
+      "evidence": "load-100.log",
+      "observedAt": "2026-12-17T17:02:36Z"
+    },
+    {
+      "name": "backup",
+      "status": "PASS",
+      "evidence": "backup.log",
+      "observedAt": "2026-12-17T17:05:35Z"
+    },
+    {
+      "name": "backup-restore",
+      "status": "PASS",
+      "evidence": "backup-restore.log",
+      "observedAt": "2026-12-17T17:14:08Z"
+    },
+    {
+      "name": "backup-export",
+      "status": "SKIP",
+      "evidence": "Indicar --backup-remote para conservar fora da VM.",
+      "observedAt": "2026-12-17T17:14:08Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RNF01",
+      "name": "Pesquisa textual",
+      "criterion": "Alternativas em ≤5 s p95 e ≤10 s p99, com locais identificados.",
+      "evidence": "PlanningServiceTest; testes HTTP e apresentação no browser.",
+      "status": "PARCIAL",
+      "conclusion": "Planeamento HTTP: p95=126 ms e p99=207 ms, 1206 respostas. Falta tempo até apresentação no browser.",
+      "proofs": [
+        "load.json"
+      ]
+    },
+    {
+      "id": "RNF02",
+      "name": "Cálculo multimodal",
+      "criterion": "Cálculo em ≤3 s p95, excluindo serviços externos.",
+      "evidence": "Medição Server-Timing engine na pesquisa; amostra registada.",
+      "status": "VERIFICADO",
+      "conclusion": "Chamada ao motor local, incluindo transporte interno/descodificação: p95=62.919 ms, 1206 amostras. É um limite conservador para o cálculo, sem serviços externos síncronos.",
+      "proofs": [
+        "load.json"
+      ]
+    },
+    {
+      "id": "RNF03",
+      "name": "Consulta de informação",
+      "criterion": "Operadores, linhas, paragens e horários em ≤3 s p95.",
+      "evidence": "Consultas HTTP com verificação da estrutura e contexto dos resultados.",
+      "status": "VERIFICADO",
+      "conclusion": "Consultas selecionadas, com verificações de negócio e p95 por endpoint. Âmbito HTTP da amostra; não é garantia universal.",
+      "proofs": [
+        "load.json"
+      ]
+    },
+    {
+      "id": "RNF04",
+      "name": "Visualização cartográfica",
+      "criterion": "Percurso representado em ≤3 s p95 com cartografia disponível.",
+      "evidence": "Cronometrar representação no browser; HTTP isolado não prova renderização.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    },
+    {
+      "id": "RNF05",
+      "name": "Emissão de bilhetes",
+      "criterion": "Geração/envio em ≤15 s p95 após pagamento, excluindo serviços externos.",
+      "evidence": "TicketingFlowIT; medição específica de emissão necessária para o percentil.",
+      "status": "PARCIAL",
+      "conclusion": "Geração, envio e reenvios verificados funcionalmente no ambiente isolado; falta a medição do percentil de 15 s.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml",
+        "junit/modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.TicketDeliveryTest.xml"
+      ]
+    },
+    {
+      "id": "RNF06",
+      "name": "Confirmação do pedido de bilhete",
+      "criterion": "Confirmação em ≤4 s após pagamento.",
+      "evidence": "TicketingFlowIT e medição da confirmação.",
+      "status": "PARCIAL",
+      "conclusion": "Aceitação do pedido verificada na API; o tempo desde pagamento até confirmação não foi medido especificamente.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml"
+      ]
+    },
+    {
+      "id": "RNF07",
+      "name": "Atualização de referência",
+      "criterion": "Importação/validação do conjunto de referência em ≤30 min, preservando consultas.",
+      "evidence": "Histórico de operações e ensaio delimitado; sem novas importações automáticas neste script.",
+      "status": "PARCIAL",
+      "conclusion": "Histórico individual recolhido. Não há identificação de um ensaio global do conjunto de referência; não somar nem confundir reuso com importação completa.",
+      "proofs": [
+        "sql-observations.log"
+      ]
+    },
+    {
+      "id": "RNF08",
+      "name": "100 utilizadores",
+      "criterion": "100 utilizadores mantendo RNF01–03.",
+      "evidence": "Ensaio --load-100 com pausas, limites e verificações de negócio; não equivale a 100 browsers.",
+      "status": "PARCIAL",
+      "conclusion": "Patamar de 100 utilizadores HTTP concluído por 180 s com zero falhas. RNF01 exige ainda apresentação no browser e o ensaio não inclui 100 compras.",
+      "proofs": [
+        "load.json"
+      ]
+    },
+    {
+      "id": "RNF09",
+      "name": "Escalabilidade de carga",
+      "criterion": "3× a carga média definida sem exceder RNF01.",
+      "evidence": "É necessário fornecer uma carga média e uma mistura de operações de referência.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    },
+    {
+      "id": "RNF10",
+      "name": "Sobrecarga controlada",
+      "criterion": "Resposta de sobrecarga em ≤1 s e integridade preservada.",
+      "evidence": "MobilityAdmissionTest; teste isolado de recusa antes do processamento.",
+      "status": "PARCIAL",
+      "conclusion": "A admissão recusou imediatamente um pedido acima da capacidade no cenário isolado, em menos de 1 s. Não mede todas as formas de saturação da VM.",
+      "proofs": [
+        "java-tests.log",
+        "junit/apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.MobilityAdmissionTest.xml"
+      ]
+    },
+    {
+      "id": "RNF11",
+      "name": "Disponibilidade mensal",
+      "criterion": "≥99% das funcionalidades essenciais no mês.",
+      "evidence": "Série temporal com cobertura mensal; uma execução não demonstra um mês.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    },
+    {
+      "id": "RNF12",
+      "name": "Isolamento de falhas externas",
+      "criterion": "Operações independentes mantêm-se disponíveis e percursos têm alternativa textual.",
+      "evidence": "SupplierFailureIT, JourneyConfirmationTest, TicketingFlowIT; avaliação temporal por cenário.",
+      "status": "PARCIAL",
+      "conclusion": "Falhas de fornecedor/P1 não destruíram os dados válidos nem impediram consultas independentes nos cenários isolados. Falta a avaliação temporal de todas as dependências.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SupplierFailureIT.xml",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml"
+      ]
+    },
+    {
+      "id": "RNF13",
+      "name": "Recuperação transitória",
+      "criterion": "Timeouts/esperas configuráveis e até três novas tentativas por aquisição.",
+      "evidence": "ProgrammedRoutesTest, SupplierFailureIT; RT periódico com backoff é uma política distinta.",
+      "status": "VERIFICADO",
+      "conclusion": "Aquisição persistente HTTP503: quatro execuções e falha terminal durável. Esperas configuráveis. RT periódico continua com a sua política de backoff.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SupplierFailureIT.xml",
+        "junit/apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest.xml"
+      ]
+    },
+    {
+      "id": "RNF14",
+      "name": "Recuperação do serviço",
+      "criterion": "Restabelecimento em ≤60 min após falhas recuperáveis da aplicação.",
+      "evidence": "Exercício de recuperação cronometrado, sem destruir a instalação principal.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    },
+    {
+      "id": "RNF15",
+      "name": "Integridade das atualizações",
+      "criterion": "Última publicação válida preservada em falha de aquisição/publicação.",
+      "evidence": "SupplierFailureIT e comparação da publicação antes/depois das consultas.",
+      "status": "VERIFICADO",
+      "conclusion": "Publicação anterior preservada em falhas e conflitos nos cenários isolados.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SupplierFailureIT.xml",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PublicationBatchesIT.xml"
+      ]
+    },
+    {
+      "id": "RNF16",
+      "name": "Integridade da bilhética",
+      "criterion": "Pagamento/emissão consistentes, sem duplicação, e três reenvios em 15 min.",
+      "evidence": "TicketingFlowIT, PendingPaymentIT, TicketDeliveryTest e contagens de integridade.",
+      "status": "VERIFICADO",
+      "conclusion": "Pagamento/emissão idempotentes, reconciliação e três reenvios dentro de 15 min nos testes isolados.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PendingPaymentIT.xml",
+        "junit/modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.TicketDeliveryTest.xml"
+      ]
+    },
+    {
+      "id": "RNF17",
+      "name": "Backups recuperáveis",
+      "criterion": "Dados e configuração com cópia recuperável, fora da VM.",
+      "evidence": "backup.sh + verify-backup.sh + backup-export.sh, com checksums remotos.",
+      "status": "PARCIAL",
+      "conclusion": "Cópia e restauro SQL isolado aprovados; falta destino externo confirmado.",
+      "proofs": [
+        "backup.log",
+        "backup-restore.log"
+      ]
+    },
+    {
+      "id": "RNF18",
+      "name": "Atualidade dos dados programados",
+      "criterion": "Processamento autorizado concluído em ≤24 h após pedido de publicação do Gestor.",
+      "evidence": "Decisão de âmbito de 17/12: espera por aprovação/pedido humano separada. Original M2 conta desde disponibilização na fonte.",
+      "status": "VERIFICADO",
+      "conclusion": "Âmbito ajustado: 1 publicação(ões) concluída(s) medida(s) desde o pedido autorizado. Não prova o prazo original desde a disponibilização na fonte nem exclui operações ainda pendentes.",
+      "proofs": [
+        "sql-observations.log"
+      ]
+    },
+    {
+      "id": "RNF19",
+      "name": "Atualidade dos avisos disponíveis",
+      "criterion": "Avisos das fontes configuradas (TUB atualmente), com origem, instante e validade.",
+      "evidence": "Âmbito aprovado em 17/12: usa GTFS-RT TUB; não afirma consulta de um canal MAP de avisos inexistente no projeto.",
+      "status": "VERIFICADO",
+      "conclusion": "Âmbito aprovado: avisos/previsões TUB, com validade testada e snapshot atual identificado. Um feed sem entidades não significa ausência de perturbações.",
+      "proofs": [
+        "http-observations.json",
+        "java-tests.log"
+      ]
+    },
+    {
+      "id": "RNF20",
+      "name": "Transparência dos dados",
+      "criterion": "Programado, real, estimado e desconhecido identificados, com origem.",
+      "evidence": "ServiceInformationTest, StopPredictionsTest e respostas RT.",
+      "status": "VERIFICADO",
+      "conclusion": "Programado, RT e ausência/expiração de previsões distinguidos nos cenários de teste.",
+      "proofs": [
+        "java-tests.log",
+        "junit/modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.ServiceInformationTest.xml",
+        "junit/modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.StopPredictionsTest.xml"
+      ]
+    },
+    {
+      "id": "RNF21",
+      "name": "Integração de operadores",
+      "criterion": "Identificadores sem colisões e proveniência preservada.",
+      "evidence": "NetworkQueriesIT, MotisTripIdTest e dataset publicado.",
+      "status": "VERIFICADO",
+      "conclusion": "Identidades de fontes e viagens verificadas sem colisões nos cenários isolados.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.NetworkQueriesIT.xml",
+        "junit/modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.MotisTripIdTest.xml"
+      ]
+    },
+    {
+      "id": "RNF22",
+      "name": "Comunicações cifradas",
+      "criterion": "HTTPS/TLS verificado nos saltos de rede com dados sensíveis.",
+      "evidence": "EncryptedTransportIT + handshakes reais da VM + HTTPS público. HTTP só em loopback de terminação/relay local.",
+      "status": "VERIFICADO",
+      "conclusion": "HTTPS público e handshakes internos com CA/identidade aprovados; integração isolada recusou CA não confiável e submissão sem TLS. Terminações locais usam apenas loopback.",
+      "proofs": [
+        "http-observations.json",
+        "transport-tls.log",
+        "tls/results.jsonl",
+        "java-tests.log"
+      ]
+    },
+    {
+      "id": "RNF23",
+      "name": "Proteção de dados pessoais",
+      "criterion": "Consentimento registado e eliminação/anonimização coordenada.",
+      "evidence": "AccountsFavoritesIT, AccountErasureTest, TicketingFlowIT; não é certificação jurídica.",
+      "status": "PARCIAL",
+      "conclusion": "Consentimento e eliminação/anonimização coordenada testados tecnicamente. Não certifica conformidade jurídica integral.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.AccountsFavoritesIT.xml",
+        "junit/modules_p6-accounts_target_surefire-reports_TEST-pt.uminho.pentago.accounts.AccountErasureTest.xml",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml"
+      ]
+    },
+    {
+      "id": "RNF24",
+      "name": "Novas fontes e municípios",
+      "criterion": "Configuração de novas fontes GTFS compatíveis e âmbito municipal sem editar componentes.",
+      "evidence": "ConfigurableScopeTest e /api/p2/municipios. Formatos não suportados continuam a exigir adaptador.",
+      "status": "VERIFICADO",
+      "conclusion": "Configuração municipal testada e catálogo correspondente disponível na API da instalação. Formatos novos continuam a exigir adaptador.",
+      "proofs": [
+        "java-tests.log",
+        "http-observations.json"
+      ]
+    },
+    {
+      "id": "RNF25",
+      "name": "Atualização contínua dos dados",
+      "criterion": "Publicar candidatos sem retirar antecipadamente a última versão válida.",
+      "evidence": "PublicationBatchesIT e integridade da publicação; migração técnica de TLS é manutenção, não atualização GTFS.",
+      "status": "PARCIAL",
+      "conclusion": "Publicação coordenada preserva a versão anterior nos cenários isolados. A migração de TLS requer manutenção; não é uma atualização de dados GTFS.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PublicationBatchesIT.xml"
+      ]
+    },
+    {
+      "id": "RNF26",
+      "name": "Testabilidade",
+      "criterion": "Falhas de rede/fornecedor simuláveis sem afetar operadores reais.",
+      "evidence": "SupplierFailureIT e demonstração administrativa explícita.",
+      "status": "VERIFICADO",
+      "conclusion": "Simulação sem pedidos aos operadores, com retries reais e falha auditada; teste HTTP503 isolado também executado.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SupplierFailureIT.xml"
+      ]
+    },
+    {
+      "id": "RNF27",
+      "name": "Aprendizagem",
+      "criterion": "Novo passageiro planeia à primeira tentativa, sem ajuda.",
+      "evidence": "Ensaio observado com utilizadores novos. Não inferir a partir de um teste de API.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    },
+    {
+      "id": "RNF28",
+      "name": "Clareza",
+      "criterion": "Mensagens simples e erros técnicos não atribuídos a dados do passageiro.",
+      "evidence": "ConnectionsErrorsTest e verificação humana dos ecrãs/estados de falha.",
+      "status": "PARCIAL",
+      "conclusion": "Falha de BD devolve 503 e não é atribuída ao passageiro. Clareza de todos os ecrãs ainda requer avaliação humana.",
+      "proofs": [
+        "java-tests.log",
+        "junit/apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.ConnectionsErrorsTest.xml"
+      ]
+    },
+    {
+      "id": "RNF29",
+      "name": "Eficiência de utilização",
+      "criterion": "Acesso rápido aos objetivos, incluindo favoritos.",
+      "evidence": "AccountsFavoritesIT e avaliação das tarefas da interface.",
+      "status": "PARCIAL",
+      "conclusion": "Guardar, listar e remover favoritos foi verificado no ambiente isolado. Mínimo de cliques não foi medido.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.AccountsFavoritesIT.xml"
+      ]
+    },
+    {
+      "id": "RNF30",
+      "name": "Prevenção de erros",
+      "criterion": "Recusar datas passadas/locais inválidos e orientar a correção.",
+      "evidence": "PlanningServiceTest e testes frontend usageFixes/timeFormat.",
+      "status": "VERIFICADO",
+      "conclusion": "Validações backend e testes frontend de datas/localização passaram nos cenários executados.",
+      "proofs": [
+        "java-tests.log",
+        "frontend-tests.log"
+      ]
+    },
+    {
+      "id": "RNF31",
+      "name": "Legibilidade contextual",
+      "criterion": "Contraste e leitura adequados a utilização móvel/exterior.",
+      "evidence": "Medições de contraste e avaliação visual em iluminação real.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    },
+    {
+      "id": "RNF32",
+      "name": "Coerência da informação",
+      "criterion": "Calendários, viagens, horários e ligações coerentes com a mesma publicação.",
+      "evidence": "NetworkQueriesIT, StopPredictionsTest e consultas com correspondência linha/variante/paragem.",
+      "status": "PARCIAL",
+      "conclusion": "Correspondência de calendários, viagens, paragens e previsões verificada nos cenários isolados. Não equivale a certificar todos os dados externos.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.NetworkQueriesIT.xml",
+        "junit/modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.StopPredictionsTest.xml"
+      ]
+    },
+    {
+      "id": "RNF33",
+      "name": "Previsibilidade",
+      "criterion": "Mesmos parâmetros e versão produzem resultados consistentes, exceto RT.",
+      "evidence": "Comparação semântica de pesquisas repetidas e dados dinâmicos identificados.",
+      "status": "PARCIAL",
+      "conclusion": "Duas pesquisas comparadas semanticamente; alterações RT podem justificar diferenças. Uma amostra não prova repetibilidade geral.",
+      "proofs": [
+        "http-observations.json"
+      ]
+    },
+    {
+      "id": "RNF34",
+      "name": "Manutenibilidade",
+      "criterion": "Módulos e aplicações separados, sem dependências circulares entre aplicações.",
+      "evidence": "ArchitectureTest e estrutura Maven.",
+      "status": "VERIFICADO",
+      "conclusion": "Dependências entre as quatro aplicações respeitam a separação modular no teste ArchUnit.",
+      "proofs": [
+        "java-tests.log",
+        "junit/tests_foundation_target_surefire-reports_TEST-pt.uminho.pentago.foundation.ArchitectureTest.xml"
+      ]
+    },
+    {
+      "id": "RNF35",
+      "name": "Compatibilidade móvel",
+      "criterion": "Funcionamento em iOS/Android e variedade de dispositivos.",
+      "evidence": "Testes de emulação mais dispositivos físicos identificados; emulação não prova todos os equipamentos.",
+      "status": "PENDENTE",
+      "conclusion": "A prova indicada ainda não foi reunida nesta execução.",
+      "proofs": []
+    }
+  ]
+}

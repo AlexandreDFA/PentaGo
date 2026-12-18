@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="pt.uminho.pentago.ticketing.FareCompositionTest" time="0.026" tests="4" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="integratedProductIsChargedOnceForBothLegs" classname="pt.uminho.pentago.ticketing.FareCompositionTest" time="0.016"/>
+  <testcase name="missingCatalogNeverMeansZero" classname="pt.uminho.pentago.ticketing.FareCompositionTest" time="0.001"/>
+  <testcase name="equalAmountsOnTwoLegsAreNotDeduplicated" classname="pt.uminho.pentago.ticketing.FareCompositionTest" time="0.002"/>
+  <testcase name="firstLegAndTransferFollowNativeRule" classname="pt.uminho.pentago.ticketing.FareCompositionTest" time="0.002"/>
+</testsuite>

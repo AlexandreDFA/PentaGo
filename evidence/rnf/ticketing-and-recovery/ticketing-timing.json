@@ -1,0 +1,158 @@
+{
+  "recoveryMs" : 1061.258438,
+  "scope" : "Local isolated TLS P6/P8/MySQL/Kafka/SMTP; synthetic P1; 30 sequential purchases; P8 restart with preserved SQL and unavailable P1. Not a GCP/Kubernetes disaster recovery test.",
+  "emissionP95Ms" : 3940.168844,
+  "schema" : 1,
+  "samples" : [ {
+    "sample" : 0,
+    "confirmationMs" : 22.114358,
+    "fullPostMs" : 260.448712,
+    "emissionAndSendMs" : 5815.874639
+  }, {
+    "sample" : 1,
+    "confirmationMs" : 12.687339,
+    "fullPostMs" : 55.434856,
+    "emissionAndSendMs" : 3368.534542
+  }, {
+    "sample" : 2,
+    "confirmationMs" : 11.539959,
+    "fullPostMs" : 54.122606,
+    "emissionAndSendMs" : 3913.491434
+  }, {
+    "sample" : 3,
+    "confirmationMs" : 10.354939,
+    "fullPostMs" : 53.161276,
+    "emissionAndSendMs" : 3893.641015
+  }, {
+    "sample" : 4,
+    "confirmationMs" : 10.34543,
+    "fullPostMs" : 51.633757,
+    "emissionAndSendMs" : 3911.622384
+  }, {
+    "sample" : 5,
+    "confirmationMs" : 10.389669,
+    "fullPostMs" : 50.108876,
+    "emissionAndSendMs" : 3930.511233
+  }, {
+    "sample" : 6,
+    "confirmationMs" : 13.204059,
+    "fullPostMs" : 53.108746,
+    "emissionAndSendMs" : 3903.157585
+  }, {
+    "sample" : 7,
+    "confirmationMs" : 11.254689,
+    "fullPostMs" : 54.768146,
+    "emissionAndSendMs" : 3910.812204
+  }, {
+    "sample" : 8,
+    "confirmationMs" : 11.53413,
+    "fullPostMs" : 53.388306,
+    "emissionAndSendMs" : 3936.920643
+  }, {
+    "sample" : 9,
+    "confirmationMs" : 11.43881,
+    "fullPostMs" : 54.000126,
+    "emissionAndSendMs" : 3905.645525
+  }, {
+    "sample" : 10,
+    "confirmationMs" : 12.096039,
+    "fullPostMs" : 51.073006,
+    "emissionAndSendMs" : 3925.956493
+  }, {
+    "sample" : 11,
+    "confirmationMs" : 10.709749,
+    "fullPostMs" : 49.844946,
+    "emissionAndSendMs" : 3906.178844
+  }, {
+    "sample" : 12,
+    "confirmationMs" : 12.217489,
+    "fullPostMs" : 48.143876,
+    "emissionAndSendMs" : 3937.393833
+  }, {
+    "sample" : 13,
+    "confirmationMs" : 12.229619,
+    "fullPostMs" : 50.496576,
+    "emissionAndSendMs" : 3923.129814
+  }, {
+    "sample" : 14,
+    "confirmationMs" : 15.468399,
+    "fullPostMs" : 71.152145,
+    "emissionAndSendMs" : 3907.530704
+  }, {
+    "sample" : 15,
+    "confirmationMs" : 11.46851,
+    "fullPostMs" : 49.103637,
+    "emissionAndSendMs" : 3921.921476
+  }, {
+    "sample" : 16,
+    "confirmationMs" : 12.653239,
+    "fullPostMs" : 49.200386,
+    "emissionAndSendMs" : 3920.782736
+  }, {
+    "sample" : 17,
+    "confirmationMs" : 11.201859,
+    "fullPostMs" : 45.556716,
+    "emissionAndSendMs" : 3914.108527
+  }, {
+    "sample" : 18,
+    "confirmationMs" : 8.82693,
+    "fullPostMs" : 43.573597,
+    "emissionAndSendMs" : 3920.396177
+  }, {
+    "sample" : 19,
+    "confirmationMs" : 12.047069,
+    "fullPostMs" : 45.901186,
+    "emissionAndSendMs" : 3921.892846
+  }, {
+    "sample" : 20,
+    "confirmationMs" : 11.407929,
+    "fullPostMs" : 42.149997,
+    "emissionAndSendMs" : 3940.168844
+  }, {
+    "sample" : 21,
+    "confirmationMs" : 11.961209,
+    "fullPostMs" : 41.882707,
+    "emissionAndSendMs" : 3935.741616
+  }, {
+    "sample" : 22,
+    "confirmationMs" : 10.620939,
+    "fullPostMs" : 45.748996,
+    "emissionAndSendMs" : 3932.101005
+  }, {
+    "sample" : 23,
+    "confirmationMs" : 9.636059,
+    "fullPostMs" : 43.429137,
+    "emissionAndSendMs" : 3902.012417
+  }, {
+    "sample" : 24,
+    "confirmationMs" : 8.41127,
+    "fullPostMs" : 38.546658,
+    "emissionAndSendMs" : 3939.882905
+  }, {
+    "sample" : 25,
+    "confirmationMs" : 10.348969,
+    "fullPostMs" : 40.145687,
+    "emissionAndSendMs" : 3926.378526
+  }, {
+    "sample" : 26,
+    "confirmationMs" : 9.91244,
+    "fullPostMs" : 44.090917,
+    "emissionAndSendMs" : 3919.271727
+  }, {
+    "sample" : 27,
+    "confirmationMs" : 14.836089,
+    "fullPostMs" : 49.321286,
+    "emissionAndSendMs" : 3926.989516
+  }, {
+    "sample" : 28,
+    "confirmationMs" : 10.555909,
+    "fullPostMs" : 44.596136,
+    "emissionAndSendMs" : 3938.737105
+  }, {
+    "sample" : 29,
+    "confirmationMs" : 13.907929,
+    "fullPostMs" : 47.983177,
+    "emissionAndSendMs" : 3930.675085
+  } ],
+  "confirmationMaxMs" : 22.114358
+}

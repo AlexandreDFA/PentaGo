@@ -1,0 +1,19 @@
+diff --git aevidence/pipeline-recombination/original-topology.json bevidence/pipeline-recombination/recombined-topology.json
+index a06b56b..179751f 100644
+--- aevidence/pipeline-recombination/original-topology.json
++++ bevidence/pipeline-recombination/recombined-topology.json
+@@ -1,7 +1,10 @@
+ {
+-  "auditEnabled": false,
++  "auditEnabled": true,
+   "f4Output": "pentago.programados.aptos",
+-  "audit": null,
+-  "f5Input": "pentago.programados.aptos",
+-  "observedTopology": "F4 -> aptos -> F5"
++  "audit": {
++    "input": "pentago.programados.aptos",
++    "output": "pentago.recombinacao.aptos-auditados"
++  },
++  "f5Input": "pentago.recombinacao.aptos-auditados",
++  "observedTopology": "F4 -> aptos -> Auditoria -> aptos-auditados -> F5"
+ }

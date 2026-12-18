@@ -1,0 +1,9 @@
+Baseline: 2c3868c
+Ensaio: b102b3dd6668e54cd517a6d2532b652f537c8795
+Comando: git diff --exit-code 2c3868c b102b3dd6668e54cd517a6d2532b652f537c8795 -- apps modules common-contracts infrastructure
+Exit code: 0
+Nenhuma alteração nas aplicações, módulos, contratos ou infraestrutura.
+
+ee2592aea85ac202a4aee3a6fd96df7fb96876490822e8992f513c48f44fb583  apps/ingestion/src/main/java/pt/uminho/pentago/app/ingestion/ProgrammedRoutes.java
+6a1488f603070594fb6d6a3f8e6a2cd33e15c49b1a0a30d6cb2c0837fa7b892b  modules/p7-ingestion/src/main/java/pt/uminho/pentago/ingestion/ProgrammedPipeline.java
+be2a1ce8ae0e23b55ac57ae3b3aed13feac9ed8282174cd7460092e63e761f9f  modules/p7-ingestion/src/main/java/pt/uminho/pentago/ingestion/validation/ValidationClassifier.java

@@ -1,0 +1,25 @@
+databases.sql.gz: OK
+artifacts.tar.gz: OK
+configuration.tar.gz: OK
+source.bundle: OK
+manifest.txt: OK
+mail.tar.gz: OK
+/home/UTILIZADOR/pentago-backups/20261217T165417-95fc1ffd-306788/source.bundle is okay
+The bundle contains these 4 refs:
+95fc1ffdfecd3255ea714cd264d459bb77d6a11e refs/heads/main
+149617c219c30ecaada7f9f41f8107304fed92c0 refs/remotes/origin/HEAD
+149617c219c30ecaada7f9f41f8107304fed92c0 refs/remotes/origin/main
+95fc1ffdfecd3255ea714cd264d459bb77d6a11e HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+contas
+4
+compras
+7
+bilhetes
+7
+id	dataset_id
+1	2f24816a-e128-3a2b-a05e-7cb999c37b80
+outbox_p7_pendente
+0
+Restauro SQL isolado e integridade dos arquivos verificados. Não alterou a instalação nem enviou mensagens.

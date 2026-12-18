@@ -1,0 +1,9 @@
+{"name":"sql-observations","status":"PASS","evidence":"sql-observations.log","observedAt":"2026-12-17T16:54:18Z"}
+{"name":"transport-tls","status":"PASS","evidence":"transport-tls.log","observedAt":"2026-12-17T16:54:21Z"}
+{"name":"certificates","status":"PASS","evidence":"certificates.log","observedAt":"2026-12-17T16:54:22Z"}
+{"name":"java-tests","status":"PASS","evidence":"java-tests.log","observedAt":"2026-12-17T16:58:21Z"}
+{"name":"frontend-tests","status":"PASS","evidence":"frontend-tests.log","observedAt":"2026-12-17T16:58:23Z"}
+{"name":"load-100","status":"PASS","evidence":"load-100.log","observedAt":"2026-12-17T17:02:36Z"}
+{"name":"backup","status":"PASS","evidence":"backup.log","observedAt":"2026-12-17T17:05:35Z"}
+{"name":"backup-restore","status":"PASS","evidence":"backup-restore.log","observedAt":"2026-12-17T17:14:08Z"}
+{"name":"backup-export","status":"SKIP","evidence":"Indicar --backup-remote para conservar fora da VM.","observedAt":"2026-12-17T17:14:08Z"}

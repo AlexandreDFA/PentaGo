@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest" time="0.963" tests="4" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="reloadsProjectedTokenAfterAtomicRotation" classname="pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest" time="0.854"/>
+  <testcase name="providedRegionalOsmIsCopiedWithoutExtraction" classname="pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest" time="0.01"/>
+  <testcase name="serverAllowsWritesOnlyInItsOwnTilesDirectory" classname="pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest" time="0.006"/>
+  <testcase name="buildHonoursConfigurableOsmExtractionResources" classname="pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest" time="0.087"/>
+</testsuite>

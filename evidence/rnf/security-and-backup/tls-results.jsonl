@@ -1,0 +1,11 @@
+{"service":"account-api","host":"account-api","protocol":"https","passed":true}
+{"service":"mobility-api","host":"mobility-api","protocol":"https","passed":true}
+{"service":"ticketing-api","host":"ticketing-api","protocol":"https","passed":true}
+{"service":"ingestion","host":"ingestion","protocol":"https","passed":true}
+{"service":"frontend","host":"frontend","protocol":"https","passed":true}
+{"service":"mailpit","host":"mailpit","protocol":"https","passed":true}
+{"service":"mysql","host":"mysql","protocol":"mysql","passed":true}
+{"service":"kafka","host":"kafka","protocol":"tls","passed":true}
+{"service":"mailpit","host":"mailpit","protocol":"smtp","passed":true}
+{"service":"motis-ea271b94-d197-458e-a8e8-c5d170438bf0","host":"motis-ea271b94-d197-458e-a8e8-c5d170438bf0.pentago.svc","protocol":"https","passed":true}
+{"service":"ingress-origin","protocol":"https","passed":true}

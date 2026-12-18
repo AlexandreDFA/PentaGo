@@ -1,0 +1,83 @@
+{
+  "origin": "https://pentago.app",
+  "dataset": "2f24816a-e128-3a2b-a05e-7cb999c37b80",
+  "observations": [
+    {
+      "name": "catalogue",
+      "status": 200,
+      "ms": 541,
+      "success": true
+    },
+    {
+      "name": "municipalities",
+      "status": 200,
+      "ms": 44.05,
+      "success": true
+    },
+    {
+      "name": "service-notices",
+      "status": 200,
+      "ms": 45.52,
+      "success": true
+    },
+    {
+      "name": "realtime",
+      "status": 200,
+      "ms": 39.29,
+      "success": true
+    },
+    {
+      "name": "invalid-past-date",
+      "status": 400,
+      "ms": 82.58,
+      "success": true,
+      "reason": "HTTP 400",
+      "expectedStatus": 400
+    },
+    {
+      "name": "variants",
+      "status": 200,
+      "ms": 61.16,
+      "success": true
+    },
+    {
+      "name": "pattern",
+      "status": 200,
+      "ms": 55.08,
+      "success": true
+    },
+    {
+      "name": "stop",
+      "status": 200,
+      "ms": 45.91,
+      "success": true
+    },
+    {
+      "name": "timetable",
+      "status": 200,
+      "ms": 60.68,
+      "success": true
+    },
+    {
+      "name": "planning",
+      "status": 200,
+      "ms": 110.5,
+      "engineMs": 63.341,
+      "success": true
+    },
+    {
+      "name": "planning-repeat",
+      "status": 200,
+      "ms": 97.52,
+      "engineMs": 56.852,
+      "success": true
+    }
+  ],
+  "evidence": [
+    {
+      "name": "public-https",
+      "success": true,
+      "origin": "https://pentago.app"
+    }
+  ]
+}

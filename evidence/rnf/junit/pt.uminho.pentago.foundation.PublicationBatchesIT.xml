@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-failsafe-plugin/xsd/failsafe-test-report.xsd" version="3.0.2" name="pt.uminho.pentago.foundation.PublicationBatchesIT" time="29.471" tests="2" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="freezesIndependentApprovalsAndRetriesWithoutAcquiringAgain" classname="pt.uminho.pentago.foundation.PublicationBatchesIT" time="14.813">
+    </testcase>
+  <testcase name="skipsIdenticalContentRebasesOtherFeedsAndSupersedesOlderApprovals" classname="pt.uminho.pentago.foundation.PublicationBatchesIT" time="14.655">
+    </testcase>
+</testsuite>

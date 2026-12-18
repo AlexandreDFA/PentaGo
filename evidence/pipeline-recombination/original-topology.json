@@ -1,0 +1,7 @@
+{
+  "auditEnabled": false,
+  "f4Output": "pentago.programados.aptos",
+  "audit": null,
+  "f5Input": "pentago.programados.aptos",
+  "observedTopology": "F4 -> aptos -> F5"
+}

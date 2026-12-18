@@ -1,0 +1,116 @@
+[INFO] Running pt.uminho.pentago.planning.JourneyQualityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in pt.uminho.pentago.planning.JourneyQualityTest
+[INFO] Running pt.uminho.pentago.planning.MotisTripIdTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in pt.uminho.pentago.planning.MotisTripIdTest
+[INFO] Running pt.uminho.pentago.planning.PlanningServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.260 s -- in pt.uminho.pentago.planning.PlanningServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.transport.CatalogueCacheTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in pt.uminho.pentago.transport.CatalogueCacheTest
+[INFO] Running pt.uminho.pentago.transport.DepartureWindowTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in pt.uminho.pentago.transport.DepartureWindowTest
+[INFO] Running pt.uminho.pentago.transport.NetworkQueriesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s -- in pt.uminho.pentago.transport.NetworkQueriesTest
+[INFO] Running pt.uminho.pentago.transport.NetworkVariantTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.244 s -- in pt.uminho.pentago.transport.NetworkVariantTest
+[INFO] Running pt.uminho.pentago.transport.ScheduledPositionsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in pt.uminho.pentago.transport.ScheduledPositionsTest
+[INFO] Running pt.uminho.pentago.transport.TransportQueriesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.072 s -- in pt.uminho.pentago.transport.TransportQueriesTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.connections.ConnectionQueriesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.061 s -- in pt.uminho.pentago.connections.ConnectionQueriesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.favorites.FavoriteLabelsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.264 s -- in pt.uminho.pentago.favorites.FavoriteLabelsTest
+[INFO] Running pt.uminho.pentago.favorites.FavoriteRejectionTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.768 s -- in pt.uminho.pentago.favorites.FavoriteRejectionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.alerts.ServiceInformationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.276 s -- in pt.uminho.pentago.alerts.ServiceInformationTest
+[INFO] Running pt.uminho.pentago.alerts.StopPredictionsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in pt.uminho.pentago.alerts.StopPredictionsTest
+[INFO] Running pt.uminho.pentago.alerts.VehicleTripDetailsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.284 s -- in pt.uminho.pentago.alerts.VehicleTripDetailsTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.accounts.AccountErasureTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.780 s -- in pt.uminho.pentago.accounts.AccountErasureTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.ingestion.preparation.ConfigurableScopeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.366 s -- in pt.uminho.pentago.ingestion.preparation.ConfigurableScopeTest
+[INFO] Running pt.uminho.pentago.ingestion.preparation.FareConverterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in pt.uminho.pentago.ingestion.preparation.FareConverterTest
+[INFO] Running pt.uminho.pentago.ingestion.preparation.MunicipalBoundariesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in pt.uminho.pentago.ingestion.preparation.MunicipalBoundariesTest
+[INFO] Running pt.uminho.pentago.ingestion.preparation.OptionalDistancesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in pt.uminho.pentago.ingestion.preparation.OptionalDistancesTest
+[INFO] Running pt.uminho.pentago.ingestion.preparation.OsmSourceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in pt.uminho.pentago.ingestion.preparation.OsmSourceTest
+[INFO] Running pt.uminho.pentago.ingestion.preparation.RegionalRailFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in pt.uminho.pentago.ingestion.preparation.RegionalRailFilterTest
+[INFO] Running pt.uminho.pentago.ingestion.ArtifactChannelTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.014 s -- in pt.uminho.pentago.ingestion.ArtifactChannelTest
+[INFO] Running pt.uminho.pentago.ingestion.AutonomousFiltersTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.371 s -- in pt.uminho.pentago.ingestion.AutonomousFiltersTest
+[INFO] Running pt.uminho.pentago.ingestion.CanonicalValidatorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.088 s -- in pt.uminho.pentago.ingestion.CanonicalValidatorTest
+[INFO] Running pt.uminho.pentago.ingestion.ExplicitReprocessTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in pt.uminho.pentago.ingestion.ExplicitReprocessTest
+[INFO] Running pt.uminho.pentago.ingestion.GtfsFetcherTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.544 s -- in pt.uminho.pentago.ingestion.GtfsFetcherTest
+[INFO] Running pt.uminho.pentago.ingestion.HttpStreamingTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in pt.uminho.pentago.ingestion.HttpStreamingTest
+[INFO] Running pt.uminho.pentago.ingestion.ProgrammedContractsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in pt.uminho.pentago.ingestion.ProgrammedContractsTest
+[INFO] Running pt.uminho.pentago.ingestion.ReceivedFareValidationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in pt.uminho.pentago.ingestion.ReceivedFareValidationTest
+[INFO] Running pt.uminho.pentago.ingestion.ValidationBenchManualTest
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 1
+[INFO] Running pt.uminho.pentago.ticketing.FareCompositionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.270 s -- in pt.uminho.pentago.ticketing.FareCompositionTest
+[INFO] Running pt.uminho.pentago.ticketing.JourneyConfirmationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in pt.uminho.pentago.ticketing.JourneyConfirmationTest
+[INFO] Running pt.uminho.pentago.ticketing.TicketDeliveryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.522 s -- in pt.uminho.pentago.ticketing.TicketDeliveryTest
+[INFO] Running pt.uminho.pentago.ticketing.TicketPdfTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in pt.uminho.pentago.ticketing.TicketPdfTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.app.mobility.ConnectionsErrorsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.165 s -- in pt.uminho.pentago.app.mobility.ConnectionsErrorsTest
+[INFO] Running pt.uminho.pentago.app.mobility.MobilityAdmissionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.123 s -- in pt.uminho.pentago.app.mobility.MobilityAdmissionTest
+[INFO] Running pt.uminho.pentago.app.mobility.MobilityApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.990 s -- in pt.uminho.pentago.app.mobility.MobilityApplicationTest
+[INFO] Running pt.uminho.pentago.app.mobility.PlanningControllerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.515 s -- in pt.uminho.pentago.app.mobility.PlanningControllerTest
+[INFO] Running pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.469 s -- in pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.app.account.AccountApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.538 s -- in pt.uminho.pentago.app.account.AccountApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.app.ingestion.IngestionApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.786 s -- in pt.uminho.pentago.app.ingestion.IngestionApplicationTest
+[INFO] Running pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest
+[INFO] Running pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest
+[INFO] Running pt.uminho.pentago.app.ingestion.PublicationCoordinatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.596 s -- in pt.uminho.pentago.app.ingestion.PublicationCoordinatorTest
+[INFO] Running pt.uminho.pentago.app.ingestion.RealtimePollPolicyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in pt.uminho.pentago.app.ingestion.RealtimePollPolicyTest
+[INFO] Running pt.uminho.pentago.app.ingestion.RealtimeSourcesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in pt.uminho.pentago.app.ingestion.RealtimeSourcesTest
+[INFO] Running pt.uminho.pentago.app.ingestion.TransportSecurityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in pt.uminho.pentago.app.ingestion.TransportSecurityTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.app.ticketing.P6SessionFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s -- in pt.uminho.pentago.app.ticketing.P6SessionFilterTest
+[INFO] Running pt.uminho.pentago.app.ticketing.TicketingApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.508 s -- in pt.uminho.pentago.app.ticketing.TicketingApplicationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running pt.uminho.pentago.foundation.ArchitectureTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.365 s -- in pt.uminho.pentago.foundation.ArchitectureTest
+[INFO] Running pt.uminho.pentago.foundation.RealtimeStateTest
+[INFO] Total time:  01:00 min
+[INFO] Finished at: 2026-12-18T09:59:42Z

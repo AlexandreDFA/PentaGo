@@ -1,0 +1,513 @@
+{
+  "publishedAt": "2026-12-18",
+  "newTestsExecutedForThisPublication": false,
+  "sourceArchives": [
+    {
+      "name": "PentaGo-provas-RNF.tar.gz",
+      "sha256": "f2611cd1aecfc5774c54750e3d3e94ea1366d98de03ccaa2ae2a89666d612cdd"
+    },
+    {
+      "name": "PentaGo-medicoes-complementares.tar.gz",
+      "sha256": "ab03460cbbdc388778a27519aafe7e70a5fd0fa7461f46b455595d253964ece8"
+    }
+  ],
+  "files": [
+    {
+      "file": "rnf/gcp-load/load.json",
+      "sourceFile": "load.json",
+      "sourceSha256": "3d32e2e9eede706d669ca7c757a790b0d097bd376b5d1a869b66f2d7eb2af4e5",
+      "publishedSha256": "3d32e2e9eede706d669ca7c757a790b0d097bd376b5d1a869b66f2d7eb2af4e5",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/gcp-load/resources.log",
+      "sourceFile": "load-resources.log",
+      "sourceSha256": "02e45380f595d703ba0aa17c5b97d2e4716b18d5d7f1e14650f57b06df95407a",
+      "publishedSha256": "635002d37480ef67f1b9fc5e89ef8c217df80d69b07f2bd1c25ba621ce562760",
+      "processing": "Cópia integral; espaços finais normalizados"
+    },
+    {
+      "file": "rnf/gcp-load/http-observations.json",
+      "sourceFile": "http-observations.json",
+      "sourceSha256": "3fa6514a3cb8ebc847c67b2c54fb3ff6cb88cdf88a9d97faabb0741b28f66d8a",
+      "publishedSha256": "3fa6514a3cb8ebc847c67b2c54fb3ff6cb88cdf88a9d97faabb0741b28f66d8a",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/gcp-load/sql-observations.json",
+      "sourceFile": "sql-observations.log",
+      "sourceSha256": "884a1319832537f65464879c049db3509fede25f500ac0a8b4e3f2989d739a8a",
+      "publishedSha256": "884a1319832537f65464879c049db3509fede25f500ac0a8b4e3f2989d739a8a",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/initial-verifier-results.json",
+      "sourceFile": "relatorio-rnf.json",
+      "sourceSha256": "911174d7d231863d1a5369db37ec1445b3bfd856372f88ea1983c685ed3810c1",
+      "publishedSha256": "911174d7d231863d1a5369db37ec1445b3bfd856372f88ea1983c685ed3810c1",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/security-and-backup/checks.jsonl",
+      "sourceFile": "checks.jsonl",
+      "sourceSha256": "c54f392fd6df4db223d25acc345163025fbe5e2ab753bc2e9965b46e73806f29",
+      "publishedSha256": "c54f392fd6df4db223d25acc345163025fbe5e2ab753bc2e9965b46e73806f29",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/security-and-backup/transport-tls.log",
+      "sourceFile": "transport-tls.log",
+      "sourceSha256": "399012fe01bdee8c99667b617666ccff61f52fef58a4b99caa682f5f7f718d02",
+      "publishedSha256": "399012fe01bdee8c99667b617666ccff61f52fef58a4b99caa682f5f7f718d02",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/security-and-backup/certificates.log",
+      "sourceFile": "certificates.log",
+      "sourceSha256": "567d873e61b1e3f0944e498e45c3d723bc77d50b0858135405204ac9c48c35d6",
+      "publishedSha256": "567d873e61b1e3f0944e498e45c3d723bc77d50b0858135405204ac9c48c35d6",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/security-and-backup/tls-results.jsonl",
+      "sourceFile": "results.jsonl",
+      "sourceSha256": "3f7aa185b55994fc8bb0f42c2d3e530d031ca9dd12b4b5d8a7881c635a3da62f",
+      "publishedSha256": "3f7aa185b55994fc8bb0f42c2d3e530d031ca9dd12b4b5d8a7881c635a3da62f",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/security-and-backup/backup.log",
+      "sourceFile": "backup.log",
+      "sourceSha256": "f6bfa6f0045e3b3cdec6c48332f1dc4d5d1bb32944997cb892980578b24bee70",
+      "publishedSha256": "8e0e2e97ec160d0ec4692729e31fb73390ba8776be2b63fec80a83e9eaf151c9",
+      "processing": "Cópia com diretório pessoal anonimizado"
+    },
+    {
+      "file": "rnf/security-and-backup/backup-restore.log",
+      "sourceFile": "backup-restore.log",
+      "sourceSha256": "30878c9d5e74724f4fc1bee66bf60ab0639a436fb4b34c1b088f0c107175c6f5",
+      "publishedSha256": "89004f4f48af548d664b7a2b55ab95927755d19cfb4f269d63ce44a49cfaad5d",
+      "processing": "Cópia com diretório pessoal anonimizado"
+    },
+    {
+      "file": "rnf/frontend-tests.log",
+      "sourceFile": "frontend-tests.log",
+      "sourceSha256": "bc776550e1023123961e51271207ac48540a853a56ded32a2e95ef7d2058b8be",
+      "publishedSha256": "9867468f455868da275809fc2dedb6479ff4441e63df3f18b634c3fa5189211a",
+      "processing": "Excerto dos resultados do runner; sem ambiente"
+    },
+    {
+      "file": "rnf/browser/browser-timing.json",
+      "sourceFile": "browser-timing.json",
+      "sourceSha256": "11edb465cd42c7ef2a3b9d5a64fb51b07069c78ee86c7cc89de82f78b5010f86",
+      "publishedSha256": "11edb465cd42c7ef2a3b9d5a64fb51b07069c78ee86c7cc89de82f78b5010f86",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/ticketing-and-recovery/ticketing-timing.json",
+      "sourceFile": "ticketing-timing.json",
+      "sourceSha256": "fab981a5b456b15862d7cede19562e5979be1e50a752554b6c44d2890cdb4853",
+      "publishedSha256": "fab981a5b456b15862d7cede19562e5979be1e50a752554b6c44d2890cdb4853",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/ticketing-and-recovery/query-recovery.json",
+      "sourceFile": "query-recovery.json",
+      "sourceSha256": "e6f6434354936acb7df8b024a087d13850dcf04628fecea520769f79f28c9160",
+      "publishedSha256": "e6f6434354936acb7df8b024a087d13850dcf04628fecea520769f79f28c9160",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/ticketing-and-recovery/platform.txt",
+      "sourceFile": "platform.txt",
+      "sourceSha256": "0219acf8311934842d1ade65e16f06b1e48bc3e3507023e49bc10e24ca1cd757",
+      "publishedSha256": "0219acf8311934842d1ade65e16f06b1e48bc3e3507023e49bc10e24ca1cd757",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/ticketing-and-recovery/exit-code.txt",
+      "sourceFile": "exit-code.txt",
+      "sourceSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "publishedSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest.xml",
+      "sourceFile": "apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.KubernetesRuntimeTest.xml",
+      "sourceSha256": "2f5a43927d8428004c4cc8f9c05f5ba0c6face91e9a9f8a89c3b36b942272df0",
+      "publishedSha256": "b696827220e3975c91a325515f6b216f370f7aa42cdd6ff9d331cf57e11f5e74",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest.xml",
+      "sourceFile": "apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.ProgrammedRoutesTest.xml",
+      "sourceSha256": "80658886fa6be441de60c2a969d825bbdf045cf2ab7e8dfdd66d4e001276f4f9",
+      "publishedSha256": "3851315c6b8396f8db4956cbb0d123473c33d3aab22c60f304016fb2808583a0",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.ingestion.RealtimePollPolicyTest.xml",
+      "sourceFile": "apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.RealtimePollPolicyTest.xml",
+      "sourceSha256": "d8d04d619592d95f2d315312c9822261c94af33bb27bd0324dfe183fb53f1127",
+      "publishedSha256": "e9594fecdb086ebfdbe764fb7f79c7c295695ab824f6f2a46c178a713cac19cf",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.ingestion.RealtimeSourcesTest.xml",
+      "sourceFile": "apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.RealtimeSourcesTest.xml",
+      "sourceSha256": "c4cc35f0b783c592cc106a31afd241f7145c22a2426126f197bcd3c91b438d1b",
+      "publishedSha256": "5c4410138857868bb97b08902b7b8baaf646b710f2733273db2caa5033d482ac",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.ingestion.TransportSecurityTest.xml",
+      "sourceFile": "apps_ingestion_target_surefire-reports_TEST-pt.uminho.pentago.app.ingestion.TransportSecurityTest.xml",
+      "sourceSha256": "50912929fe0c9805357fd89acf421183f6e6cedb06bee17262813606b3906627",
+      "publishedSha256": "7ed89e8ce71ea3e73830c90d1734ca7f51cef871dd9787be798ac0343e96e7a9",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.mobility.ConnectionsErrorsTest.xml",
+      "sourceFile": "apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.ConnectionsErrorsTest.xml",
+      "sourceSha256": "d0f429d4484534c20babb58fb20229b2829cb56cf8fc9e9163607a3ed5c1ce85",
+      "publishedSha256": "938a85bec589424f3870f3851ea6534dbdf0bb5d1483783e8c0bb5b38f8954aa",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.mobility.MobilityAdmissionTest.xml",
+      "sourceFile": "apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.MobilityAdmissionTest.xml",
+      "sourceSha256": "00f20f95459862963a3b815bbb21c676eaa16f4542a5f35614ae0e515392070f",
+      "publishedSha256": "47648eb245fdb11ca08c181d0d5c92ed694959f69bc6a0401368e5bb0a07d05b",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest.xml",
+      "sourceFile": "apps_mobility-api_target_surefire-reports_TEST-pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest.xml",
+      "sourceSha256": "56314bca4e19d2e3ab457f482f1235ebbdac2853b30a6c4905c5d22e69be921a",
+      "publishedSha256": "782db07bce2015cfc0994ca5b2d43225e05fa25b1d05bad75275e560d6555dad",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.planning.JourneyQualityTest.xml",
+      "sourceFile": "modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.JourneyQualityTest.xml",
+      "sourceSha256": "067eda4f01bf0acfd0721b3825fb2638795cc1f49e094eb6576b7cde8a525d2f",
+      "publishedSha256": "e9fdd01ddadb650a34a57b4a22f50251d617f1f4cc8a784cd66ba46c20e7b06a",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.planning.MotisTripIdTest.xml",
+      "sourceFile": "modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.MotisTripIdTest.xml",
+      "sourceSha256": "ffbfca1a864b5dc90f8c85303ef755adadc0d133031cf251b0c7443bbfb50e91",
+      "publishedSha256": "0ee670d1919f58ddc8868ed8427be37f088e04ed4676064ada619e2da00fc448",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.planning.PlanningServiceTest.xml",
+      "sourceFile": "modules_p1-planning_target_surefire-reports_TEST-pt.uminho.pentago.planning.PlanningServiceTest.xml",
+      "sourceSha256": "60f2918b8c43dc8a3d16a6c2923377d1d1ab65fe55e8f5411f1eb40fc4b37bd0",
+      "publishedSha256": "5f693e42a979ba7485a18f4792abbecb11a2e26f58481b9d3ae26de31467bf4f",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.favorites.FavoriteRejectionTest.xml",
+      "sourceFile": "modules_p4-favorites_target_surefire-reports_TEST-pt.uminho.pentago.favorites.FavoriteRejectionTest.xml",
+      "sourceSha256": "dbef09989f6189c464f561a19965b104f145af65ea81e66134eef8bd3efec521",
+      "publishedSha256": "3efc4332dd890203e56e1d324b63064c5cf908672d02bd292a026983b1a35a7d",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.alerts.ServiceInformationTest.xml",
+      "sourceFile": "modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.ServiceInformationTest.xml",
+      "sourceSha256": "6e1bce0dbc755bea87148b63d4e5d6cf252f1dc6691c161f936c7c6a27446ef8",
+      "publishedSha256": "e114593cc9f2ec8551bfe5095520558592c67e77347dce9ad8e6b2cd0668ca46",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.alerts.StopPredictionsTest.xml",
+      "sourceFile": "modules_p5-alerts_target_surefire-reports_TEST-pt.uminho.pentago.alerts.StopPredictionsTest.xml",
+      "sourceSha256": "5f734e5f7eda1f38200d522350994bccfb44ed20671035b9d2299b3e7786b7d0",
+      "publishedSha256": "b1f68149c57b654f784fdc9c884543bac871f2e0a1fcec0b2984ae8efd936ef2",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.accounts.AccountErasureTest.xml",
+      "sourceFile": "modules_p6-accounts_target_surefire-reports_TEST-pt.uminho.pentago.accounts.AccountErasureTest.xml",
+      "sourceSha256": "6c8919208738279fe80bf50367f84f75f95b371a26e9d0e709e118c00067b360",
+      "publishedSha256": "33c522bf4d864e7215102c29a6fe9d0905ff00ef1efbb2333a9930ae4a34e556",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.ingestion.preparation.ConfigurableScopeTest.xml",
+      "sourceFile": "modules_p7-ingestion_target_surefire-reports_TEST-pt.uminho.pentago.ingestion.preparation.ConfigurableScopeTest.xml",
+      "sourceSha256": "3695daac6c77052da8559ed5598688537aa4fd18cd5ba0aa025004d5d074c4b9",
+      "publishedSha256": "9fd799292d391145d89173a4827d55aeba908b94f7c76c1c6718a2a7d40b3c03",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.ingestion.preparation.MunicipalBoundariesTest.xml",
+      "sourceFile": "modules_p7-ingestion_target_surefire-reports_TEST-pt.uminho.pentago.ingestion.preparation.MunicipalBoundariesTest.xml",
+      "sourceSha256": "3d7cbaf6d012085827688bdc022784a5f3233a8bad28f7f32dacdbb4bb511c9a",
+      "publishedSha256": "1c83962d3c3bfd191000366bfb8e443889a3772d1417fb26398e808fe7cf2111",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.ingestion.preparation.RegionalRailFilterTest.xml",
+      "sourceFile": "modules_p7-ingestion_target_surefire-reports_TEST-pt.uminho.pentago.ingestion.preparation.RegionalRailFilterTest.xml",
+      "sourceSha256": "7f95cb17ce3659876d1cabc168f458c11b81760e629af8ff71430a8caf6e31e0",
+      "publishedSha256": "968529703fe36bcc7259f4341e121dccd83c03c6acc5aa28998aec7f6eaadc80",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.ticketing.FareCompositionTest.xml",
+      "sourceFile": "modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.FareCompositionTest.xml",
+      "sourceSha256": "324e280f5015ee4c29e0847484f9c584eeb13bab314e90963a6a128fd53c17e7",
+      "publishedSha256": "e8d7d1a7bb3ac74b02d0c04d00da9259301a998d9fcff4028fef757d37f84e89",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.ticketing.JourneyConfirmationTest.xml",
+      "sourceFile": "modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.JourneyConfirmationTest.xml",
+      "sourceSha256": "35e67055e63d65f12493bb1f7d80595c96c3418b7c7811d4fad1b2078c5f1cd7",
+      "publishedSha256": "7267c6f14faa3ca116a3a9d45eb796bd7086f969a3cafb9d6b9d539d8fc5fd6f",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.ticketing.TicketDeliveryTest.xml",
+      "sourceFile": "modules_p8-ticketing_target_surefire-reports_TEST-pt.uminho.pentago.ticketing.TicketDeliveryTest.xml",
+      "sourceSha256": "4544af70b41f9a481a71c5bb53251b3949b643d8c546d3e0523304c16ba93b90",
+      "publishedSha256": "9711fc9e72f03b4b43a457c0db16c6e67fa1b82af818c47163d9dbbe752fe61a",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.AccountsFavoritesIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.AccountsFavoritesIT.xml",
+      "sourceSha256": "6eaf9db35413596ed63f5b547609ca619620f2c5eb812daf1942a776bec55913",
+      "publishedSha256": "d1cccb6aefad56e275cea4a3f413dc8fb7c360e95eaae261d0eff461f39eca61",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.EncryptedTransportIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.EncryptedTransportIT.xml",
+      "sourceSha256": "e52f7c9ca4ab3163adf94293f97c552c97dd37c9c669a5fe706222f06a12e810",
+      "publishedSha256": "31bf6507d1727ff4896e38c9075500cac65a558584a6c033d78f74c6b98e3ff2",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.MailRecoveryIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.MailRecoveryIT.xml",
+      "sourceSha256": "ec4be1b130ed90433ef1c9a4687c63a15176d9f78f878455169c1122bcc5436d",
+      "publishedSha256": "1fcfd388c17d397313fe3ccd23153faf4107290e3aa29ee0f3e11e97065503d5",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.MotisTlsProxyIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.MotisTlsProxyIT.xml",
+      "sourceSha256": "349f595244d72412a94d6343158989d69701ca29a34b2d4bbc1d3217ef36f18b",
+      "publishedSha256": "964479ec90d38726f233cb0c408983c12323f3357f328f8229fab6349ba9b679",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.NetworkQueriesIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.NetworkQueriesIT.xml",
+      "sourceSha256": "ba0ea05de920ea2934a7bfc24efdba8f75e16b13b121e1571f17360a591d4979",
+      "publishedSha256": "ac31fcaa77d3349b44897f892493a91f49d7a098a091128bfdbeee8452eaec76",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.PendingPaymentIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PendingPaymentIT.xml",
+      "sourceSha256": "e9d1d0aa75979c334d2dcd7b4249cc429168e31d1f8f44a559161de87b6e8ec0",
+      "publishedSha256": "9f3caba8a3131e45d25348ab569dd845fe6c1773693db9e3b6f8cb0bfc4ebb9e",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.PublicationBatchesIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.PublicationBatchesIT.xml",
+      "sourceSha256": "73418d3600d51bb0702f1caa6db9214839111db1eb460f11e57ca6df7d9c5fa5",
+      "publishedSha256": "ad4fb0f09d6113819e16e30312378e738781c0c185cb03f9ccd8a8d7b3ff3f0a",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.RnfObservationsIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.RnfObservationsIT.xml",
+      "sourceSha256": "ba438f4180eeefa2e71c51007843688991c8bb3f970c0bfbfde3d68b811929e6",
+      "publishedSha256": "6461d93aa536132464faf142617f5a020805ccac38b4f2c5e7ef99bab7d04f81",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.SpringTlsIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SpringTlsIT.xml",
+      "sourceSha256": "2ce06aacaa28efce01246bfe1fb9010404315ff1460fabfbf259f71746f11a10",
+      "publishedSha256": "2d24e6b64c784f249c456a58db48941c4658d1a99c693c30c1ed08f48b25b6e0",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.SupplierFailureIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.SupplierFailureIT.xml",
+      "sourceSha256": "22e940dec300a7737c662cd8404fa170c9011e6b0d4de573a8002b572a657f6f",
+      "publishedSha256": "26072b171bca735e1eced8c2bd5cdf082e1817ffd116403755d8cbb78697620d",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.TicketingFlowIT.xml",
+      "sourceFile": "tests_foundation_target_failsafe-reports_TEST-pt.uminho.pentago.foundation.TicketingFlowIT.xml",
+      "sourceSha256": "f8f75be73e22dae328211cc31f6c90d5ace8c3df15643038b4d9dcabc8702a79",
+      "publishedSha256": "3de597461e28f64b0249e2e4273b330398f8e97f333e01fd047bf5635811be94",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.ArchitectureTest.xml",
+      "sourceFile": "tests_foundation_target_surefire-reports_TEST-pt.uminho.pentago.foundation.ArchitectureTest.xml",
+      "sourceSha256": "ca77e9f07bbbd7f64bafe6be075691ce8cca3f3889bef3fa8bb5649158d3c62b",
+      "publishedSha256": "f731a54b541f2b792235fa76ecbe79cdb39b16fc6d9d39fd505d41f3cd23727c",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.RnfQueryRecoveryIT.xml",
+      "sourceFile": "TEST-pt.uminho.pentago.foundation.RnfQueryRecoveryIT.xml",
+      "sourceSha256": "d584327ddd8309d06fa8eee4a8451a1253c6fea53c5b934d3538395829cf8d9b",
+      "publishedSha256": "1bda93713564148e97bbb7e156f8618c1e782187e95885de4c71ab29b5db3ff4",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "rnf/junit/pt.uminho.pentago.foundation.RnfTimingIT.xml",
+      "sourceFile": "TEST-pt.uminho.pentago.foundation.RnfTimingIT.xml",
+      "sourceSha256": "10c558b5d1455a5a7177d86465f9d174323076d41190f185a93b2897dcf1829e",
+      "publishedSha256": "4f4a0cb9f84613695275bfa536bcfbc741e35afd803ae066ef283eccc422804b",
+      "processing": "Resultados JUnit; propriedades de ambiente e saída de consola removidas"
+    },
+    {
+      "file": "final-validation/results.json",
+      "sourceFile": "summary.json",
+      "sourceSha256": "d1294a44464d6de104dcb60cabddde3f3e45ad79252716ffa01f5e90dce7c9a7",
+      "publishedSha256": "b385304b0c6d96843f30a887688f02287389ca43cc227c254970ca6ac4d3c9d7",
+      "processing": "Diretório absoluto do ZIP substituído pelo nome do ficheiro"
+    },
+    {
+      "file": "final-validation/backend-results.log",
+      "sourceFile": "backend.log",
+      "sourceSha256": "33b27264907ddb51cdbefaa235d15fec987dfdd0f1b1d7f804759c7026fcb799",
+      "publishedSha256": "5a62bf711045ce9c34bc8d6b4252e5e703c8e37609fbd69c96c8cd51b2958adb",
+      "processing": "Excerto dos resultados do runner; sem ambiente ou dados de teste"
+    },
+    {
+      "file": "final-validation/integration-results.log",
+      "sourceFile": "integration.log",
+      "sourceSha256": "0e9d8a6a2edee3ef76b7a0385a2056420d56e40d7065b76abff433a3c0c1e9af",
+      "publishedSha256": "008150ca1cbcfea62d39922b33417b0a56756f6e1531145dace1992355e4cacd",
+      "processing": "Excerto dos resultados do runner; sem ambiente ou dados de teste"
+    },
+    {
+      "file": "final-validation/frontend-results.log",
+      "sourceFile": "frontend.log",
+      "sourceSha256": "4469410d4b7d4eca2dd2a8c4a7cd03106475d6728d29b66fa0858fcfefc50891",
+      "publishedSha256": "3c50cf8100e3ba63d2443139c1e9da4315d84c3fb313b82ae6088b74bf818288",
+      "processing": "Excerto dos resultados do runner; sem ambiente ou dados de teste"
+    },
+    {
+      "file": "final-validation/p7-completion-results.log",
+      "sourceFile": "p7-completion.log",
+      "sourceSha256": "38946bc018e8b04343102d866bd72fd146c37bb791cb6d87561096e5cdc28677",
+      "publishedSha256": "5c57c65b4edd74dcf44c028f4ccfe246aa61d1eb6864ff3c3af35bc87b1bcdc4",
+      "processing": "Excerto dos resultados do runner; sem ambiente ou dados de teste"
+    },
+    {
+      "file": "final-validation/p7-publication-retries-results.log",
+      "sourceFile": "p7-publication-retries.log",
+      "sourceSha256": "de9f0216a6cee09b02738f4657ce81cc5e999c2feea63fa85a0a7c35acc9601e",
+      "publishedSha256": "82e6d67e2585af11fe6a6c87d87f60701a56554e8f45ffc527773de2db46de3c",
+      "processing": "Excerto dos resultados do runner; sem ambiente ou dados de teste"
+    },
+    {
+      "file": "pipeline-recombination/code.diff",
+      "sourceFile": "code.diff",
+      "sourceSha256": "cccd51475121a5279d7b312db366b4ca86fa0716383319fe6ae258b23cd39fdc",
+      "publishedSha256": "cccd51475121a5279d7b312db366b4ca86fa0716383319fe6ae258b23cd39fdc",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/commit.txt",
+      "sourceFile": "commit.txt",
+      "sourceSha256": "a09ceca50416013bad4e7a3f57b60df45653fc6e0853ef02fb1b86eab069570f",
+      "publishedSha256": "a09ceca50416013bad4e7a3f57b60df45653fc6e0853ef02fb1b86eab069570f",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/composicoes.png",
+      "sourceFile": "composicoes.png",
+      "sourceSha256": "4e567ea189d96b8bb20c237093fbd68bde990f2c69dcc8b019df41ffd43d4aec",
+      "publishedSha256": "4e567ea189d96b8bb20c237093fbd68bde990f2c69dcc8b019df41ffd43d4aec",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/composicoes.svg",
+      "sourceFile": "composicoes.svg",
+      "sourceSha256": "32e3253dd710917f10af0fdea51004976c01875bf09dbe2dbe3a643b656095c3",
+      "publishedSha256": "32e3253dd710917f10af0fdea51004976c01875bf09dbe2dbe3a643b656095c3",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/execution.log",
+      "sourceFile": "execution.log",
+      "sourceSha256": "d49be873a2f2018ddf704a9e9e790c0f08bef3b843c58b4747844c36fb224f12",
+      "publishedSha256": "d49be873a2f2018ddf704a9e9e790c0f08bef3b843c58b4747844c36fb224f12",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/junit.xml",
+      "sourceFile": "junit.xml",
+      "sourceSha256": "8959c3ec59ab61bf9f8fddf38695a78fe2bc994598ccf9d8c4ee0dd92af91bd4",
+      "publishedSha256": "7cca00da5fb8a373039daf0d2349a55cccef638d8b592f74e6b98641ea6daa25",
+      "processing": "Cópia integral; espaços finais normalizados"
+    },
+    {
+      "file": "pipeline-recombination/original-topology.json",
+      "sourceFile": "original-topology.json",
+      "sourceSha256": "17ee88eb8b13bee78a9b923a60bfb898d5fddceaf97215cae0208b618c9ac6c6",
+      "publishedSha256": "17ee88eb8b13bee78a9b923a60bfb898d5fddceaf97215cae0208b618c9ac6c6",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/original.json",
+      "sourceFile": "original.json",
+      "sourceSha256": "7c33a98898860b0be30cea58c61dd9645ab3da89ff2fcf784e5a508e4f80fac3",
+      "publishedSha256": "7c33a98898860b0be30cea58c61dd9645ab3da89ff2fcf784e5a508e4f80fac3",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/production-unchanged.txt",
+      "sourceFile": "production-unchanged.txt",
+      "sourceSha256": "3d6319d4079b8c4ec5f57a6a31fe4d24903587a976ec176e89c7afe329a9016b",
+      "publishedSha256": "3d6319d4079b8c4ec5f57a6a31fe4d24903587a976ec176e89c7afe329a9016b",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/recombined-topology.json",
+      "sourceFile": "recombined-topology.json",
+      "sourceSha256": "455c6f704ea442304518bd390745ac2ee28667cd4641a4b503b88dfd274bf41b",
+      "publishedSha256": "455c6f704ea442304518bd390745ac2ee28667cd4641a4b503b88dfd274bf41b",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/recombined.json",
+      "sourceFile": "recombined.json",
+      "sourceSha256": "c2dd403a5cff00cfc26d3bac4b1b1b85e0ea51c0995547f6dee781bbf2ed775a",
+      "publishedSha256": "c2dd403a5cff00cfc26d3bac4b1b1b85e0ea51c0995547f6dee781bbf2ed775a",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/result.json",
+      "sourceFile": "result.json",
+      "sourceSha256": "59f17e4f033fbe235cb105f00a66a9157d363b027001dcbe03a3d2a9213b2ede",
+      "publishedSha256": "59f17e4f033fbe235cb105f00a66a9157d363b027001dcbe03a3d2a9213b2ede",
+      "processing": "Cópia integral"
+    },
+    {
+      "file": "pipeline-recombination/topology.diff",
+      "sourceFile": "topology.diff",
+      "sourceSha256": "717e95beb70d532df1a6ccce381a8a0117ba2606c825d45c288ddd0b4ed450c9",
+      "publishedSha256": "2f5bd51fff34ab3738cc57f2b52d49ad257ba4ba89375d83c0f98e1f37dc140b",
+      "processing": "Cabeçalhos do diff convertidos para caminhos relativos"
+    }
+  ]
+}

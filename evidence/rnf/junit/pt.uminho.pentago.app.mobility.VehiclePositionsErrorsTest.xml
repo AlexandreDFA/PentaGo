@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest" time="2.411" tests="3" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="exhaustedDatabasePoolReturnsUnavailableJsonWithoutErrorDispatch" classname="pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest" time="2.342">
+    </testcase>
+  <testcase name="invalidVehicleQueryRetainsBadRequestStatus" classname="pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest" time="0.043">
+    </testcase>
+  <testcase name="absentSnapshotStaysExpiredWithoutInventingPositions" classname="pt.uminho.pentago.app.mobility.VehiclePositionsErrorsTest" time="0.021">
+    </testcase>
+</testsuite>

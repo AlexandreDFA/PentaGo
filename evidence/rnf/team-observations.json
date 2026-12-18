@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-18",
+  "source": "Observações comunicadas pela equipa; sem registos instrumentados adicionais anexos.",
+  "RNF07": {
+    "reportedImportAndValidationSeconds": 1062,
+    "sources": 8
+  },
+  "RNF09": {
+    "plannedAverageConcurrentUsers": 30,
+    "threeTimesPlannedAverage": 90,
+    "testedUsers": 100
+  },
+  "RNF11": {
+    "monthlyWindowComplete": false,
+    "reportedUnavailabilityObserved": false
+  },
+  "RNF27": {
+    "participants": 3,
+    "reportedSuccessfulUse": true,
+    "individualTimingsRecorded": false
+  }
+}

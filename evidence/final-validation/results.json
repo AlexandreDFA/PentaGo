@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-18",
+  "unit": {
+    "suites": 52,
+    "tests": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "integration": {
+    "suites": 11,
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 58,
+    "passed": 58,
+    "build": "PASS"
+  },
+  "scripts": {
+    "tests": 12,
+    "passed": 12
+  },
+  "credentialPatterns": {
+    "scanned": 361,
+    "files": []
+  },
+  "browser": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "backend": "existing GCP; final backend independently tested in isolated integration tests",
+    "upstreamEstimate503": 1,
+    "administrativeWrites": 0
+  },
+  "limitations": [
+    "No fresh regional installation, real GTFS acquisition, MOTIS build or load test",
+    "Optional manual benchmark skipped",
+    "No deployment to GCP"
+  ],
+  "sourceRevision": "74936bd0a9755861daac7f07fc553b3752142746",
+  "githubCommit": "a566b0a",
+  "package": "PentaGo.zip",
+  "packageSha256": "aa1588eb043b026b82782bdb95ff49a62bd8ded63b2840cedf0e68b6dc65708a"
+}
